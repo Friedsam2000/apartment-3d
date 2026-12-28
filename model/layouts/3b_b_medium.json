@@ -1,0 +1,456 @@
+{
+ "schema": "apartment-layout-v2",
+ "title": "Draft 3b medium: The green studio, wardrobes stay",
+ "items": {
+  "bed": {
+   "x": 4.845,
+   "y": 4.386,
+   "yaw": 270,
+   "opts": {
+    "blanket": "#b5533c",
+    "bedding": true
+   }
+  },
+  "senseo": {
+   "x": 1.56,
+   "y": 4.78,
+   "yaw": 0
+  },
+  "lamp": {
+   "x": 3.43,
+   "y": 3.55,
+   "yaw": 0,
+   "opts": {
+    "santa": false
+   }
+  }
+ },
+ "remove": {
+  "armchair": "",
+  "nightstand": "",
+  "globe_lamp": "",
+  "table": "",
+  "chair1": "",
+  "chair2": "",
+  "chair3": "",
+  "black_drawer": "",
+  "toaster": "",
+  "subwoofer": "",
+  "slat_panel": "",
+  "rug_runner": "",
+  "rug_diamond": ""
+ },
+ "add": [
+  {
+   "id": "dtable",
+   "builder": "dining_table_rect",
+   "x": 2.23,
+   "y": 1.93,
+   "yaw": 180,
+   "size": [
+    1.3,
+    0.8,
+    0.74
+   ],
+   "opts": {
+    "wood": "walnut",
+    "legs": "wood"
+   },
+   "price": 349,
+   "label": "Walnut table 130 x 80",
+   "ref": "furniture shop, dining table 130 x 80, walnut veneer"
+  },
+  {
+   "id": "dchair1",
+   "builder": "dining_chair_wood",
+   "x": 2.5,
+   "y": 2.45,
+   "yaw": 0,
+   "opts": {
+    "wood": "walnut",
+    "seat": "woven"
+   },
+   "price": 109,
+   "label": "Walnut chair on the long side",
+   "ref": "furniture shop, wooden dining chair with paper-cord seat"
+  },
+  {
+   "id": "dchair2",
+   "builder": "dining_chair_wood",
+   "x": 3.13,
+   "y": 1.93,
+   "yaw": 270,
+   "opts": {
+    "wood": "walnut",
+    "seat": "woven"
+   },
+   "price": 109,
+   "label": "Walnut chair at the end",
+   "ref": "furniture shop, wooden dining chair with paper-cord seat"
+  },
+  {
+   "id": "dlamp",
+   "builder": "desk_lamp",
+   "x": 1.73,
+   "y": 1.72,
+   "yaw": 180,
+   "opts": {
+    "finish": "brass"
+   },
+   "price": 39,
+   "label": "Brass architect lamp for drawing",
+   "ref": "IKEA or similar, architect desk lamp"
+  },
+  {
+   "id": "art",
+   "builder": "art_supplies",
+   "x": 2.35,
+   "y": 1.68,
+   "yaw": 180,
+   "price": 0,
+   "label": "Pencils and gouache"
+  },
+  {
+   "id": "tplant",
+   "builder": "plant_small",
+   "x": 2.73,
+   "y": 1.64,
+   "yaw": 0,
+   "opts": {
+    "kind": "pilea",
+    "pot": "terracotta"
+   },
+   "price": 9,
+   "label": "Pilea on the table",
+   "ref": "garden centre, small pot plant"
+  },
+  {
+   "id": "g1",
+   "builder": "picture",
+   "x": 2.23,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.12,
+   "size": [
+    0.5,
+    0.03,
+    0.7
+   ],
+   "opts": {
+    "art": "gouache_still",
+    "frame": "black",
+    "mat": true
+   },
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame 50 x 70, hung with adhesive strips"
+  },
+  {
+   "id": "g2",
+   "builder": "picture",
+   "x": 1.71,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.3,
+   "size": [
+    0.3,
+    0.03,
+    0.4
+   ],
+   "opts": {
+    "art": "sunset",
+    "frame": "oak",
+    "mat": true
+   },
+   "price": 15,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame 30 x 40, hung with adhesive strips"
+  },
+  {
+   "id": "g3",
+   "builder": "picture",
+   "x": 1.71,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.8,
+   "size": [
+    0.24,
+    0.03,
+    0.24
+   ],
+   "opts": {
+    "art": "geometric",
+    "frame": "black",
+    "mat": true
+   },
+   "price": 10,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame 24 x 24, hung with adhesive strips"
+  },
+  {
+   "id": "g4",
+   "builder": "picture",
+   "x": 2.75,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.12,
+   "size": [
+    0.3,
+    0.03,
+    0.4
+   ],
+   "opts": {
+    "art": "anime_sky",
+    "frame": "oak",
+    "mat": true
+   },
+   "price": 15,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame 30 x 40, hung with adhesive strips"
+  },
+  {
+   "id": "g5",
+   "builder": "picture",
+   "x": 2.75,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.62,
+   "size": [
+    0.3,
+    0.03,
+    0.3
+   ],
+   "opts": {
+    "art": "botanical",
+    "frame": "black",
+    "mat": true
+   },
+   "price": 12,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame 30 x 30, hung with adhesive strips"
+  },
+  {
+   "id": "sub",
+   "builder": "subwoofer",
+   "x": 1.81,
+   "y": 1.75,
+   "yaw": 180,
+   "price": 0,
+   "label": "Your subwoofer, under the table",
+   "replaces": "subwoofer"
+  },
+  {
+   "id": "sofa",
+   "builder": "sofa",
+   "x": 4.25,
+   "y": 3.315,
+   "yaw": 0,
+   "size": [
+    1.4,
+    0.82,
+    0.78
+   ],
+   "opts": {
+    "color": "#b98a6a",
+    "weave": "velvet",
+    "legs": "walnut"
+   },
+   "price": 549,
+   "label": "Cognac velvet sofa 140",
+   "ref": "furniture shop, 2-seat velvet sofa 140 cm, walnut legs"
+  },
+  {
+   "id": "cush1",
+   "builder": "cushion_leaning",
+   "x": 3.935,
+   "y": 3.245,
+   "yaw": 0,
+   "opts": {
+    "color": "#2f3e46",
+    "pattern": "plain"
+   },
+   "price": 20,
+   "label": "Cushion",
+   "ref": "cushion with cover 45 x 45"
+  },
+  {
+   "id": "cush2",
+   "builder": "cushion_leaning",
+   "x": 4.565,
+   "y": 3.245,
+   "yaw": 0,
+   "opts": {
+    "color": "#d9a05b",
+    "pattern": "check"
+   },
+   "price": 20,
+   "label": "Cushion",
+   "ref": "cushion with cover 45 x 45"
+  },
+  {
+   "id": "rug",
+   "builder": "rug",
+   "x": 4.25,
+   "y": 2.6,
+   "yaw": 0,
+   "size": [
+    1.5,
+    1.0,
+    0.012
+   ],
+   "opts": {
+    "style": "persian",
+    "color": "#93493c",
+    "seed": 2
+   },
+   "price": 149,
+   "label": "Rust wool rug 100 x 150",
+   "ref": "rug shop, wool rug with a vintage pattern"
+  },
+  {
+   "id": "pot1",
+   "builder": "plant_small",
+   "x": 4.85,
+   "y": 1.65,
+   "yaw": 0,
+   "opts": {
+    "kind": "pilea",
+    "pot": "terracotta"
+   },
+   "price": 9,
+   "label": "Small plant on the step",
+   "ref": "garden centre"
+  },
+  {
+   "id": "globe",
+   "builder": "globe_lamp",
+   "x": 3.74,
+   "y": 1.905,
+   "yaw": 0,
+   "price": 0,
+   "label": "Your glass globe lamp, now on the step",
+   "replaces": "globe_lamp"
+  },
+  {
+   "id": "piano",
+   "builder": "piano_p225",
+   "x": 5.76,
+   "y": 3.058,
+   "yaw": 270,
+   "opts": {
+    "stand": "furniture",
+    "rest": true
+   },
+   "price": 0,
+   "label": "Yamaha P-225B on its wooden stand",
+   "ref": "Yamaha L-200B stand"
+  },
+  {
+   "id": "pstool",
+   "builder": "piano_stool",
+   "x": 5.33,
+   "y": 3.058,
+   "yaw": 0,
+   "opts": {
+    "finish": "black"
+   },
+   "price": 0,
+   "label": "Round piano stool",
+   "ref": "Thomann or similar, round piano stool"
+  },
+  {
+   "id": "phones",
+   "builder": "headphones",
+   "x": 5.8,
+   "y": 2.52,
+   "yaw": 0,
+   "price": 0,
+   "label": "Your headphones"
+  },
+  {
+   "id": "pspot",
+   "builder": "clamp_spot",
+   "x": 5.8,
+   "y": 3.6,
+   "yaw": 270,
+   "opts": {
+    "finish": "brass"
+   },
+   "price": 19,
+   "label": "Brass clamp spot on the piano",
+   "ref": "IKEA or similar, clamp spotlight"
+  },
+  {
+   "id": "bedpic",
+   "builder": "picture",
+   "x": 4.8,
+   "y": 5.02,
+   "yaw": 0,
+   "z": 1.05,
+   "size": [
+    0.7,
+    0.03,
+    0.5
+   ],
+   "opts": {
+    "art": "landscape",
+    "frame": "oak",
+    "mat": true
+   },
+   "price": 25,
+   "label": "Your painting over the bed",
+   "ref": "IKEA or similar, light frame 50 x 70 with acrylic glass, adhesive strips"
+  },
+  {
+   "id": "sconce",
+   "builder": "wall_sconce",
+   "x": 5.92,
+   "y": 4.39,
+   "yaw": 270,
+   "z": 1.0,
+   "opts": {
+    "finish": "brass"
+   },
+   "price": 35,
+   "label": "Brass plug-in wall lamp over the bed head",
+   "ref": "IKEA or similar, plug-in wall lamp with fabric shade"
+  },
+  {
+   "id": "bcush",
+   "builder": "cushion",
+   "x": 5.55,
+   "y": 4.15,
+   "yaw": 0,
+   "opts": {
+    "color": "#2f4a45",
+    "pattern": "plain"
+   },
+   "price": 0,
+   "label": "Deep green pillow cover (in the new bed linen)"
+  },
+  {
+   "id": "herbs",
+   "builder": "plant_herbs",
+   "x": 1.26,
+   "y": 4.85,
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.14,
+    0.25
+   ],
+   "price": 14,
+   "label": "Kitchen herbs",
+   "ref": "supermarket herbs on a small tray"
+  }
+ ],
+ "style": {
+  "walls": {
+   "wall_south": "#2f4a45",
+   "wall_north_east": "#2f4a45"
+  },
+  "curtains": "#c9b79c"
+ },
+ "light": "day",
+ "camera": "Iso"
+}

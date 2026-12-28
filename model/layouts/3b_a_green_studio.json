@@ -1,0 +1,723 @@
+{
+ "schema": "apartment-layout-v2",
+ "title": "Draft 3b: The green studio",
+ "items": {
+  "wardrobe_a": {
+   "x": 0.84,
+   "y": 1.84,
+   "yaw": 180
+  },
+  "wardrobe_b": {
+   "x": 1.84,
+   "y": 1.84,
+   "yaw": 180
+  },
+  "floor_mirror": {
+   "x": 5.865,
+   "y": 2.47,
+   "yaw": 270
+  }
+ },
+ "remove": {
+  "bed": "",
+  "nightstand": "",
+  "armchair": "",
+  "table": "",
+  "chair1": "",
+  "chair2": "",
+  "chair3": "",
+  "tv": "",
+  "soundbar": "",
+  "subwoofer": "",
+  "black_drawer": "",
+  "senseo": "",
+  "toaster": "",
+  "bin": "",
+  "lamp": "",
+  "globe_lamp": "",
+  "slat_panel": "",
+  "rug_runner": "",
+  "rug_diamond": ""
+ },
+ "add": [
+  {
+   "id": "bed140",
+   "builder": "bed_platform_storage",
+   "x": 5.215,
+   "y": 4.025,
+   "yaw": 0,
+   "price": 649,
+   "label": "Walnut storage bed 140 x 200",
+   "ref": "furniture shop, walnut-look platform bed with drawers (outside about 145 x 203)",
+   "size": [
+    1.45,
+    2.03,
+    0.55
+   ],
+   "opts": {
+    "wood": "walnut",
+    "drawers": "left",
+    "bedding": "#d9d2c3",
+    "throw": "#b5694f"
+   }
+  },
+  {
+   "id": "headboard",
+   "builder": "headboard_panel",
+   "x": 5.215,
+   "y": 5.02,
+   "yaw": 0,
+   "price": 149,
+   "label": "Cane headboard on the green wall",
+   "ref": "furniture shop, wall headboard 140, cane and walnut",
+   "z": 0.56,
+   "size": [
+    1.4,
+    0.06,
+    0.7
+   ],
+   "opts": {
+    "style": "cane",
+    "wood": "walnut"
+   }
+  },
+  {
+   "id": "bedside",
+   "builder": "bedside_shelf",
+   "x": 4.32,
+   "y": 5.02,
+   "yaw": 0,
+   "price": 45,
+   "label": "Walnut bedside shelf",
+   "ref": "IKEA or similar, floating bedside shelf",
+   "z": 0.5,
+   "opts": {
+    "wood": "walnut",
+    "drawer": true
+   }
+  },
+  {
+   "id": "globe",
+   "builder": "globe_lamp",
+   "x": 3.76,
+   "y": 1.65,
+   "yaw": 0,
+   "price": 0,
+   "label": "Your glass globe lamp",
+   "replaces": "globe_lamp"
+  },
+  {
+   "id": "sconce_w",
+   "builder": "wall_sconce",
+   "x": 4.32,
+   "y": 5.02,
+   "yaw": 0,
+   "price": 49,
+   "label": "Brass reading lamp",
+   "ref": "lamp shop, plug-in wall lamp, brass",
+   "z": 1.1,
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "sconce_e",
+   "builder": "wall_sconce",
+   "x": 5.92,
+   "y": 4.5,
+   "yaw": 270,
+   "price": 49,
+   "label": "Brass reading lamp",
+   "ref": "lamp shop, plug-in wall lamp, brass",
+   "z": 1.1,
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "sofa",
+   "builder": "sofa",
+   "x": 2.99,
+   "y": 3.455,
+   "yaw": 0,
+   "price": 749,
+   "label": "Cognac velvet sofa",
+   "ref": "furniture shop, compact 2-seat velvet sofa about 130 cm, walnut legs",
+   "opts": {
+    "color": "#b98a6a",
+    "weave": "velvet",
+    "legs": "walnut"
+   },
+   "size": [
+    1.3,
+    0.82,
+    0.78
+   ]
+  },
+  {
+   "id": "cush1",
+   "builder": "cushion_leaning",
+   "x": 2.695,
+   "y": 3.385,
+   "yaw": 0,
+   "price": 20,
+   "label": "Cushion",
+   "ref": "cushion cover 45 x 45",
+   "opts": {
+    "color": "#2f3e46",
+    "pattern": "plain"
+   }
+  },
+  {
+   "id": "cush2",
+   "builder": "cushion_leaning",
+   "x": 3.285,
+   "y": 3.385,
+   "yaw": 0,
+   "price": 20,
+   "label": "Cushion",
+   "ref": "cushion cover 45 x 45",
+   "opts": {
+    "color": "#d9a05b",
+    "pattern": "check"
+   }
+  },
+  {
+   "id": "throw",
+   "builder": "throw_blanket",
+   "x": 2.99,
+   "y": 3.265,
+   "yaw": 90,
+   "price": 30,
+   "label": "Knitted throw",
+   "ref": "knitted throw 130 x 170",
+   "opts": {
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "id": "tea",
+   "builder": "tray_tea",
+   "x": 1.33,
+   "y": 3.6,
+   "yaw": 90,
+   "price": 45,
+   "label": "Tea tray",
+   "ref": "ceramic teapot and two cups on a tray",
+   "opts": {
+    "color": "#27496d",
+    "wood": "walnut"
+   }
+  },
+  {
+   "id": "rug",
+   "builder": "rug",
+   "x": 2.88,
+   "y": 2.78,
+   "yaw": 0,
+   "price": 199,
+   "label": "Rust wool rug 120 x 180",
+   "ref": "rug shop, wool rug with a vintage pattern",
+   "size": [
+    1.8,
+    1.2,
+    0.012
+   ],
+   "opts": {
+    "style": "persian",
+    "color": "#93493c",
+    "seed": 2
+   }
+  },
+  {
+   "id": "reading",
+   "builder": "floor_lamp_slim",
+   "x": 3.8,
+   "y": 3.74,
+   "yaw": 0,
+   "price": 69,
+   "label": "Brass reading lamp by the sofa",
+   "ref": "lamp shop, slim reading floor lamp, brass",
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "tvbench",
+   "builder": "tv_bench",
+   "x": 2.96,
+   "y": 1.72,
+   "yaw": 180,
+   "price": 229,
+   "label": "Low walnut media bench 120",
+   "ref": "furniture shop, low media bench 120 cm",
+   "size": [
+    1.2,
+    0.4,
+    0.42
+   ],
+   "opts": {
+    "wood": "walnut",
+    "fronts": "cane"
+   }
+  },
+  {
+   "id": "tv2",
+   "builder": "tv_wall_mount",
+   "x": 2.96,
+   "y": 1.54,
+   "yaw": 180,
+   "price": 40,
+   "label": "Your TV on a flat wall bracket",
+   "ref": "hardware store, flat TV wall bracket (TV owned)",
+   "z": 0.62,
+   "replaces": "tv"
+  },
+  {
+   "id": "sb2",
+   "builder": "soundbar",
+   "x": 2.96,
+   "y": 1.84,
+   "yaw": 180,
+   "price": 0,
+   "label": "Your soundbar",
+   "replaces": "soundbar"
+  },
+  {
+   "id": "ledge",
+   "builder": "picture_ledge",
+   "x": 2.96,
+   "y": 1.54,
+   "yaw": 180,
+   "price": 15,
+   "label": "Black picture ledge above the TV",
+   "ref": "IKEA or similar, picture ledge 115 cm",
+   "z": 1.55,
+   "opts": {
+    "color": "black",
+    "fill": true
+   }
+  },
+  {
+   "id": "candles",
+   "builder": "candle_set",
+   "x": 3.42,
+   "y": 1.72,
+   "yaw": 180,
+   "price": 15,
+   "label": "Candles on a brass tray",
+   "ref": "pillar candles on a tray",
+   "opts": {
+    "tray": "brass"
+   }
+  },
+  {
+   "id": "dtable",
+   "builder": "dining_table_rect",
+   "x": 1.16,
+   "y": 3.3,
+   "yaw": 90,
+   "price": 349,
+   "label": "Walnut table 110 x 90",
+   "ref": "furniture shop, dining table 110 x 90, walnut veneer",
+   "size": [
+    1.1,
+    0.9,
+    0.74
+   ],
+   "opts": {
+    "wood": "walnut",
+    "legs": "wood"
+   }
+  },
+  {
+   "id": "dbench",
+   "builder": "bench",
+   "x": 0.52,
+   "y": 3.3,
+   "yaw": 90,
+   "size": [
+    1.0,
+    0.35,
+    0.45
+   ],
+   "price": 149,
+   "label": "Walnut bench under the gallery",
+   "ref": "furniture shop, solid wood bench 100 cm, walnut, with a seat pad",
+   "opts": {
+    "wood": "walnut",
+    "cushion": true
+   },
+   "light": true
+  },
+  {
+   "id": "tlamp",
+   "builder": "table_lamp",
+   "x": 0.86,
+   "y": 3.72,
+   "yaw": 90,
+   "price": 49,
+   "label": "Cordless mushroom lamp on the table",
+   "ref": "lamp shop, rechargeable mushroom table lamp",
+   "opts": {
+    "style": "mushroom",
+    "color": "#2f4a45"
+   }
+  },
+  {
+   "id": "dchair1",
+   "builder": "dining_chair_wood",
+   "x": 1.7,
+   "y": 3.3,
+   "yaw": 270,
+   "price": 119,
+   "label": "Walnut chair with woven seat",
+   "ref": "furniture shop, wooden dining chair with paper-cord seat",
+   "opts": {
+    "wood": "walnut",
+    "seat": "woven"
+   }
+  },
+  {
+   "id": "dlamp",
+   "builder": "desk_lamp",
+   "x": 0.86,
+   "y": 2.86,
+   "yaw": 90,
+   "price": 49,
+   "label": "Brass architect lamp for drawing",
+   "ref": "IKEA or similar, architect lamp",
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "sub",
+   "builder": "subwoofer",
+   "x": 1.1,
+   "y": 2.95,
+   "yaw": 90,
+   "price": 0,
+   "label": "Your subwoofer, under the table end",
+   "replaces": "subwoofer"
+  },
+  {
+   "id": "art",
+   "builder": "art_supplies",
+   "x": 1.38,
+   "y": 2.95,
+   "yaw": 90,
+   "price": 0,
+   "label": "Pencils and gouache"
+  },
+  {
+   "id": "g1",
+   "builder": "picture",
+   "x": 0.36,
+   "y": 3.05,
+   "yaw": 90,
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame, adhesive strips",
+   "z": 1.38,
+   "size": [
+    0.5,
+    0.03,
+    0.7
+   ],
+   "opts": {
+    "art": "gouache_still",
+    "frame": "black",
+    "mat": true
+   }
+  },
+  {
+   "id": "g6",
+   "builder": "picture",
+   "x": 0.36,
+   "y": 2.58,
+   "yaw": 90,
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame, adhesive strips",
+   "z": 1.42,
+   "size": [
+    0.3,
+    0.03,
+    0.4
+   ],
+   "opts": {
+    "art": "sunset",
+    "frame": "oak",
+    "mat": true
+   }
+  },
+  {
+   "id": "g2",
+   "builder": "picture",
+   "x": 0.36,
+   "y": 2.58,
+   "yaw": 90,
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame, adhesive strips",
+   "z": 1.92,
+   "size": [
+    0.24,
+    0.03,
+    0.24
+   ],
+   "opts": {
+    "art": "geometric",
+    "frame": "black",
+    "mat": true
+   }
+  },
+  {
+   "id": "g3",
+   "builder": "picture",
+   "x": 0.36,
+   "y": 3.5,
+   "yaw": 90,
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame, adhesive strips",
+   "z": 1.38,
+   "size": [
+    0.3,
+    0.03,
+    0.4
+   ],
+   "opts": {
+    "art": "anime_sky",
+    "frame": "oak",
+    "mat": true
+   }
+  },
+  {
+   "id": "g4",
+   "builder": "picture",
+   "x": 0.36,
+   "y": 3.5,
+   "yaw": 90,
+   "price": 25,
+   "label": "Your art in a frame",
+   "ref": "IKEA or similar, picture frame, adhesive strips",
+   "z": 1.88,
+   "size": [
+    0.3,
+    0.03,
+    0.3
+   ],
+   "opts": {
+    "art": "botanical",
+    "frame": "black",
+    "mat": true
+   }
+  },
+  {
+   "id": "piano",
+   "builder": "piano_p225",
+   "x": 4.265,
+   "y": 2.185,
+   "yaw": 180,
+   "price": 0,
+   "label": "Yamaha P-225B on its wooden stand",
+   "ref": "Yamaha L-200B stand",
+   "opts": {
+    "stand": "furniture",
+    "rest": true
+   }
+  },
+  {
+   "id": "pstool",
+   "builder": "piano_stool",
+   "x": 4.15,
+   "y": 2.47,
+   "yaw": 0,
+   "price": 0,
+   "label": "Round piano stool",
+   "ref": "Thomann or similar, round piano stool",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "phones",
+   "builder": "headphones",
+   "x": 4.82,
+   "y": 2.19,
+   "yaw": 0,
+   "price": 0,
+   "label": "Your headphones"
+  },
+  {
+   "id": "pspot",
+   "builder": "clamp_spot",
+   "x": 3.7,
+   "y": 2.19,
+   "yaw": 0,
+   "price": 19,
+   "label": "Brass clamp spot on the piano",
+   "ref": "IKEA or similar, clamp spotlight",
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "pot1",
+   "builder": "plant_small",
+   "x": 4.1,
+   "y": 1.66,
+   "yaw": 0,
+   "price": 9,
+   "label": "Small plant on the step",
+   "ref": "garden centre",
+   "opts": {
+    "kind": "pilea",
+    "pot": "terracotta"
+   }
+  },
+  {
+   "id": "pot2",
+   "builder": "plant_small",
+   "x": 4.38,
+   "y": 1.66,
+   "yaw": 0,
+   "price": 9,
+   "label": "Small plant on the step",
+   "ref": "garden centre",
+   "opts": {
+    "kind": "cactus",
+    "pot": "terracotta"
+   }
+  },
+  {
+   "id": "herbs",
+   "builder": "plant_herbs",
+   "x": 1.2,
+   "y": 4.85,
+   "yaw": 0,
+   "price": 14,
+   "label": "Kitchen herbs",
+   "ref": "supermarket herbs on a tray"
+  },
+  {
+   "id": "senseo2",
+   "builder": "senseo",
+   "x": 1.55,
+   "y": 4.74,
+   "yaw": 0,
+   "price": 0,
+   "label": "Your coffee machine, on the counter between sink and hob",
+   "replaces": "senseo"
+  },
+  {
+   "id": "hooks",
+   "builder": "wall_hooks",
+   "x": 3.67,
+   "y": 6.55,
+   "yaw": 270,
+   "price": 20,
+   "label": "Oak coat rail",
+   "ref": "oak hook rail, adhesive or two screws",
+   "z": 1.6,
+   "opts": {
+    "hooks": 4,
+    "metal": "brass",
+    "wood": "oak"
+   }
+  },
+  {
+   "id": "orug",
+   "builder": "outdoor_rug",
+   "x": 3.2,
+   "y": 0.9,
+   "yaw": 0,
+   "price": 40,
+   "label": "Outdoor rug",
+   "ref": "IKEA or similar, outdoor rug 90 x 200",
+   "opts": {
+    "color": "#b0674a"
+   }
+  },
+  {
+   "id": "lounge",
+   "builder": "outdoor_lounge_chair",
+   "x": 1.2,
+   "y": 0.88,
+   "yaw": 0,
+   "price": 150,
+   "label": "Acacia lounge chair",
+   "ref": "IKEA or similar, acacia lounge chair with cushions",
+   "opts": {
+    "wood": "acacia",
+    "color": "#e7e2d6"
+   }
+  },
+  {
+   "id": "olive",
+   "builder": "plant_olive",
+   "x": 4.55,
+   "y": 0.74,
+   "yaw": 0,
+   "price": 60,
+   "label": "Olive tree",
+   "ref": "garden centre, olive tree 1.5 m in a pot",
+   "opts": {
+    "pot": "terracotta"
+   }
+  },
+  {
+   "id": "lantern",
+   "builder": "lantern",
+   "x": 3.2,
+   "y": 0.88,
+   "yaw": 0,
+   "price": 20,
+   "label": "Lantern on the balcony table",
+   "ref": "metal lantern with LED candle",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "snake",
+   "builder": "plant_snake",
+   "x": 5.79,
+   "y": 2.85,
+   "yaw": 0,
+   "price": 28,
+   "label": "Snake plant by the balcony door",
+   "ref": "garden centre, snake plant 80 cm in a pot",
+   "opts": {
+    "pot": "terracotta",
+    "seed": 8
+   }
+  },
+  {
+   "id": "pothos",
+   "builder": "plant_pothos",
+   "x": 4.74,
+   "y": 1.67,
+   "yaw": 0,
+   "price": 18,
+   "label": "Pothos on the window step",
+   "ref": "garden centre, pothos in a 15 cm pot",
+   "opts": {
+    "pot": "white",
+    "seed": 20
+   }
+  }
+ ],
+ "style": {
+  "walls": {
+   "all": "#f3ede3",
+   "wall_west": "#2f4a45",
+   "wall_north_east": "#2f4a45"
+  },
+  "curtains": "#c9b79c"
+ },
+ "light": "day",
+ "camera": "Iso"
+}

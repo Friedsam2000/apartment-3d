@@ -1,0 +1,381 @@
+{
+ "schema": "apartment-layout-v2",
+ "title": "Draft 3b light: The green studio, small steps",
+ "items": {
+  "bed": {
+   "x": 4.845,
+   "y": 4.386,
+   "yaw": 270
+  },
+  "nightstand": {
+   "x": 3.55,
+   "y": 4.8,
+   "yaw": 270
+  },
+  "black_drawer": {
+   "x": 3.27,
+   "y": 3.49,
+   "yaw": 270
+  },
+  "chair1": {
+   "x": 1.7,
+   "y": 1.945,
+   "yaw": 90
+  },
+  "chair2": {
+   "x": 2.22,
+   "y": 2.52,
+   "yaw": 0
+  },
+  "lamp": {
+   "x": 3.445,
+   "y": 1.655,
+   "yaw": 0
+  },
+  "subwoofer": {
+   "x": 3.17,
+   "y": 1.8,
+   "yaw": 180
+  },
+  "rug_runner": {
+   "x": 1.78,
+   "y": 4.12,
+   "yaw": 0
+  },
+  "rug_diamond": {
+   "x": 5.31,
+   "y": 3.06,
+   "yaw": 90
+  },
+  "toaster": {
+   "x": 3.12,
+   "y": 1.66,
+   "yaw": 180
+  }
+ },
+ "remove": {
+  "table": "",
+  "armchair": "",
+  "chair3": ""
+ },
+ "add": [
+  {
+   "id": "dtable",
+   "builder": "dining_table_rect",
+   "x": 2.64,
+   "y": 1.945,
+   "yaw": 180,
+   "price": 179,
+   "label": "Walnut-look table 140 x 78",
+   "ref": "JYSK, IKEA or home24 type, dining table 140 x 78 to 80, walnut look",
+   "size": [
+    1.4,
+    0.78,
+    0.74
+   ],
+   "opts": {
+    "wood": "walnut",
+    "legs": "wood"
+   }
+  },
+  {
+   "id": "dlamp",
+   "builder": "desk_lamp",
+   "x": 2.05,
+   "y": 1.75,
+   "yaw": 180,
+   "price": 35,
+   "label": "Brass architect lamp for drawing",
+   "ref": "IKEA or similar, architect desk lamp, brass",
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "art",
+   "builder": "art_supplies",
+   "x": 2.6,
+   "y": 2.12,
+   "yaw": 180,
+   "price": 0,
+   "label": "Pencils and gouache"
+  },
+  {
+   "id": "g1",
+   "builder": "picture",
+   "x": 2.62,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.1,
+   "size": [
+    0.5,
+    0.03,
+    0.7
+   ],
+   "opts": {
+    "art": "gouache_still",
+    "frame": "black",
+    "mat": true
+   },
+   "price": 0,
+   "label": "Your art in a frame (frames are in the list)"
+  },
+  {
+   "id": "g2",
+   "builder": "picture",
+   "x": 3.12,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.12,
+   "size": [
+    0.3,
+    0.03,
+    0.4
+   ],
+   "opts": {
+    "art": "anime_sky",
+    "frame": "oak",
+    "mat": true
+   },
+   "price": 0,
+   "label": "Your art in a frame (frames are in the list)"
+  },
+  {
+   "id": "g3",
+   "builder": "picture",
+   "x": 3.12,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.62,
+   "size": [
+    0.3,
+    0.03,
+    0.3
+   ],
+   "opts": {
+    "art": "botanical",
+    "frame": "black",
+    "mat": true
+   },
+   "price": 0,
+   "label": "Your art in a frame (frames are in the list)"
+  },
+  {
+   "id": "g4",
+   "builder": "picture",
+   "x": 1.58,
+   "y": 1.54,
+   "yaw": 180,
+   "z": 1.28,
+   "size": [
+    0.26,
+    0.03,
+    0.34
+   ],
+   "opts": {
+    "art": "sunset",
+    "frame": "oak",
+    "mat": true
+   },
+   "price": 0,
+   "label": "Your art in a frame (frames are in the list)"
+  },
+  {
+   "id": "sofa",
+   "builder": "sofa",
+   "x": 4.23,
+   "y": 3.34,
+   "yaw": 0,
+   "size": [
+    1.45,
+    0.78,
+    0.78
+   ],
+   "price": 399,
+   "label": "Cognac 2-seat sofa, 145 cm",
+   "ref": "IKEA, JYSK or home24 type, compact 2-seat sofa at most 145 x 78 cm, velvet-look cover",
+   "opts": {
+    "color": "#b98a6a",
+    "weave": "velvet",
+    "legs": "walnut"
+   }
+  },
+  {
+   "id": "cush1",
+   "builder": "cushion_leaning",
+   "x": 3.875,
+   "y": 3.27,
+   "yaw": 0,
+   "price": 15,
+   "label": "Cushion, deep green",
+   "ref": "IKEA or similar, cushion 45 x 45 with cover",
+   "opts": {
+    "color": "#2f3e46",
+    "pattern": "plain"
+   }
+  },
+  {
+   "id": "cush2",
+   "builder": "cushion_leaning",
+   "x": 4.585,
+   "y": 3.27,
+   "yaw": 0,
+   "price": 15,
+   "label": "Cushion, mustard check",
+   "ref": "IKEA or similar, cushion 45 x 45 with cover",
+   "opts": {
+    "color": "#d9a05b",
+    "pattern": "check"
+   }
+  },
+  {
+   "id": "throw",
+   "builder": "throw_blanket",
+   "x": 4.23,
+   "y": 3.15,
+   "yaw": 90,
+   "price": 25,
+   "label": "Knitted throw, cream",
+   "ref": "IKEA or similar, knitted throw 130 x 170",
+   "opts": {
+    "color": "#e9e2d4"
+   }
+  },
+  {
+   "id": "rug",
+   "builder": "rug_round",
+   "x": 4.2,
+   "y": 2.74,
+   "yaw": 0,
+   "price": 79,
+   "label": "Rust round rug 140",
+   "ref": "rug shop or IKEA type, round vintage-look rug 140 cm",
+   "size": [
+    1.4,
+    1.4,
+    0.012
+   ],
+   "opts": {
+    "style": "wool",
+    "color": "#93493c",
+    "seed": 2
+   }
+  },
+  {
+   "id": "piano",
+   "builder": "piano_p225",
+   "x": 5.76,
+   "y": 3.058,
+   "yaw": 270,
+   "price": 0,
+   "label": "Yamaha P-225B on its wooden stand",
+   "ref": "Yamaha L-200 stand",
+   "opts": {
+    "stand": "furniture",
+    "rest": true
+   }
+  },
+  {
+   "id": "pstool",
+   "builder": "piano_stool",
+   "x": 5.4,
+   "y": 3.058,
+   "yaw": 0,
+   "price": 0,
+   "label": "Round piano stool",
+   "ref": "Thomann or similar, round piano stool",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "phones",
+   "builder": "headphones",
+   "x": 5.8,
+   "y": 2.52,
+   "yaw": 270,
+   "price": 0,
+   "label": "Your headphones"
+  },
+  {
+   "id": "pspot",
+   "builder": "clamp_spot",
+   "x": 5.8,
+   "y": 3.6,
+   "yaw": 270,
+   "price": 15,
+   "label": "Brass clamp spot on the piano",
+   "ref": "IKEA or similar, clamp spotlight",
+   "opts": {
+    "finish": "brass"
+   }
+  },
+  {
+   "id": "bthrow",
+   "builder": "throw_blanket",
+   "x": 4.05,
+   "y": 4.39,
+   "yaw": 90,
+   "price": 25,
+   "label": "Rust throw on the bed",
+   "ref": "IKEA or similar, knitted throw",
+   "opts": {
+    "color": "#c8553d"
+   }
+  },
+  {
+   "id": "pot1",
+   "builder": "plant_small",
+   "x": 3.72,
+   "y": 1.92,
+   "yaw": 0,
+   "price": 9,
+   "label": "Small fern on the step",
+   "ref": "garden centre, 12 cm pot",
+   "opts": {
+    "kind": "fern",
+    "pot": "terracotta"
+   }
+  },
+  {
+   "id": "pot2",
+   "builder": "plant_small",
+   "x": 4.85,
+   "y": 1.65,
+   "yaw": 0,
+   "price": 9,
+   "label": "Small cactus on the step",
+   "ref": "garden centre, 12 cm pot",
+   "opts": {
+    "kind": "cactus",
+    "pot": "terracotta"
+   }
+  },
+  {
+   "id": "herbs",
+   "builder": "plant_herbs",
+   "x": 1.4,
+   "y": 4.83,
+   "yaw": 0,
+   "size": [
+    0.3,
+    0.14,
+    0.25
+   ],
+   "price": 14,
+   "label": "Kitchen herbs on the free worktop",
+   "ref": "supermarket or garden centre, three herb pots on a tray",
+   "opts": {
+    "pot": "terracotta",
+    "tray": "wood"
+   }
+  }
+ ],
+ "style": {
+  "walls": {
+   "wall_south": "#2f4a45"
+  }
+ },
+ "light": "day",
+ "camera": "Iso"
+}

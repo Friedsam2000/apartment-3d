@@ -1,0 +1,612 @@
+{
+ "schema": "apartment-layout-v2",
+ "title": "Draft 6: Paper and ink, with bed boxes and a hall wardrobe",
+ "items": {
+  "bed": {
+   "x": 4.845,
+   "y": 4.39,
+   "yaw": 90,
+   "opts": {
+    "blanket": "#c9b79c"
+   }
+  },
+  "chair1": {
+   "x": 4.25,
+   "y": 2.98,
+   "yaw": 180
+  },
+  "chair2": {
+   "x": 3.44,
+   "y": 2.45,
+   "yaw": 90
+  },
+  "black_drawer": {
+   "x": 2.19,
+   "y": 1.79,
+   "yaw": 90
+  },
+  "senseo": {
+   "x": 2.19,
+   "y": 1.79,
+   "yaw": 90
+  },
+  "lamp": {
+   "x": 3.47,
+   "y": 1.8,
+   "yaw": 0
+  },
+  "rug_runner": {
+   "x": 2.93,
+   "y": 6.05,
+   "yaw": 90
+  },
+  "rug_diamond": {
+   "x": 4.72,
+   "y": 3.4,
+   "yaw": 0
+  },
+  "toaster": {
+   "x": 1.3,
+   "y": 4.84,
+   "yaw": 0,
+   "z": 0.9
+  },
+  "balcony_table": {
+   "x": 2.45,
+   "y": 0.88
+  },
+  "balcony_chair1": {
+   "x": 1.83,
+   "y": 0.88,
+   "yaw": 90
+  },
+  "balcony_chair2": {
+   "x": 3.07,
+   "y": 0.88,
+   "yaw": 270
+  },
+  "shoe_chest": {
+   "x": 3.49,
+   "y": 5.43,
+   "yaw": 270
+  },
+  "mirror": {
+   "x": 3.625,
+   "y": 6.78,
+   "yaw": 270
+  }
+ },
+ "remove": {
+  "armchair": "",
+  "table": "",
+  "chair3": "",
+  "subwoofer": "",
+  "nightstand": "",
+  "globe_lamp": "",
+  "tv": "",
+  "soundbar": "",
+  "shoe_shelf": ""
+ },
+ "add": [
+  {
+   "id": "ink_east",
+   "builder": "wall_paint",
+   "label": "Ink wall behind piano and TV",
+   "x": 5.94,
+   "y": 3.67,
+   "yaw": 270,
+   "price": 0,
+   "z": 0,
+   "size": [
+    2.74,
+    0.004,
+    2.42
+   ],
+   "opts": {
+    "color": "#3b4550"
+   }
+  },
+  {
+   "id": "ink_north",
+   "builder": "wall_paint",
+   "label": "Ink wall along the bed",
+   "x": 4.725,
+   "y": 5.04,
+   "yaw": 0,
+   "price": 0,
+   "z": 0,
+   "size": [
+    2.43,
+    0.004,
+    2.42
+   ],
+   "opts": {
+    "color": "#3b4550"
+   }
+  },
+  {
+   "id": "headshelf",
+   "builder": "headboard_shelf",
+   "label": "Oak headboard shelf, open to both sides",
+   "x": 3.625,
+   "y": 4.39,
+   "yaw": 270,
+   "price": 160,
+   "ref": "boards cut to size at the hardware store, LED strip under the top board",
+   "size": [
+    1.3,
+    0.23,
+    1.15
+   ],
+   "opts": {
+    "wood": "oak"
+   }
+  },
+  {
+   "id": "moon",
+   "builder": "globe_lamp",
+   "label": "Your glass globe lamp, on the headboard",
+   "x": 3.625,
+   "y": 3.95,
+   "yaw": 0,
+   "price": 0,
+   "replaces": "globe_lamp"
+  },
+  {
+   "id": "bedspot",
+   "builder": "clamp_spot",
+   "label": "Black clamp lamp for reading in bed",
+   "x": 3.64,
+   "y": 4.72,
+   "yaw": 90,
+   "price": 15,
+   "ref": "IKEA or similar, clamp spotlight",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "fairy",
+   "builder": "fairy_lights",
+   "label": "Fairy lights over the bed",
+   "x": 4.85,
+   "y": 5.022,
+   "yaw": 0,
+   "price": 12,
+   "ref": "warm white plug-in LED chain, adhesive clips",
+   "z": 1.72,
+   "size": [
+    1.8,
+    0.03,
+    0.25
+   ]
+  },
+  {
+   "id": "throw",
+   "builder": "throw_blanket",
+   "label": "Vermilion throw across the foot of the bed",
+   "x": 5.52,
+   "y": 4.39,
+   "yaw": 90,
+   "price": 30,
+   "ref": "knitted throw 130 x 170",
+   "size": [
+    1.2,
+    0.42,
+    0.05
+   ],
+   "opts": {
+    "color": "#c8553d"
+   }
+  },
+  {
+   "id": "piano",
+   "builder": "piano_p225",
+   "label": "Yamaha P-225B on its black stand",
+   "x": 5.785,
+   "y": 3.058,
+   "yaw": 270,
+   "price": 0,
+   "ref": "Yamaha L-200B stand",
+   "size": [
+    1.326,
+    0.3,
+    0.76
+   ],
+   "opts": {
+    "stand": "furniture",
+    "rest": true
+   }
+  },
+  {
+   "id": "pstool",
+   "builder": "piano_stool",
+   "label": "Round piano stool",
+   "x": 5.46,
+   "y": 3.058,
+   "yaw": 0,
+   "price": 0,
+   "ref": "Thomann or similar",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "tv2",
+   "builder": "tv_wall_mount",
+   "label": "Your TV on a swivel bracket above the piano",
+   "x": 5.9,
+   "y": 3.058,
+   "yaw": 270,
+   "price": 45,
+   "ref": "swivel TV wall bracket or a TV floor pole (TV owned)",
+   "z": 1.12,
+   "replaces": "tv"
+  },
+  {
+   "id": "sb2",
+   "builder": "soundbar",
+   "label": "Your soundbar, under the TV",
+   "x": 5.885,
+   "y": 3.058,
+   "yaw": 270,
+   "price": 0,
+   "z": 1.045,
+   "mount": "wall",
+   "replaces": "soundbar"
+  },
+  {
+   "id": "seatbox",
+   "builder": "step_seat_box",
+   "label": "Oak box on the lower step",
+   "x": 4.25,
+   "y": 1.91,
+   "yaw": 180,
+   "price": 35,
+   "ref": "boards cut to size at the hardware store"
+  },
+  {
+   "id": "seat",
+   "builder": "seat_cushion",
+   "label": "Window seat cushion",
+   "x": 4.25,
+   "y": 1.775,
+   "yaw": 180,
+   "price": 95,
+   "ref": "foam RG 35 cut to size and a linen cover",
+   "opts": {
+    "color": "#d8cfbe",
+    "piping": "#2f3740"
+   }
+  },
+  {
+   "id": "cush1",
+   "builder": "cushion_leaning",
+   "label": "Back cushion",
+   "x": 3.86,
+   "y": 1.665,
+   "yaw": 180,
+   "price": 18,
+   "ref": "cushion 45 x 45 with cover",
+   "opts": {
+    "color": "#2f3740",
+    "pattern": "plain"
+   }
+  },
+  {
+   "id": "cush2",
+   "builder": "cushion_leaning",
+   "label": "Back cushion",
+   "x": 4.62,
+   "y": 1.665,
+   "yaw": 180,
+   "price": 18,
+   "ref": "cushion 45 x 45 with cover",
+   "opts": {
+    "color": "#c8553d",
+    "pattern": "plain"
+   }
+  },
+  {
+   "id": "dtable",
+   "builder": "dining_table_oval",
+   "label": "Oval oak table on one foot, 130 x 80",
+   "x": 4.25,
+   "y": 2.45,
+   "yaw": 0,
+   "price": 329,
+   "ref": "furniture shop, oval pedestal table about 130 x 80, oak veneer",
+   "opts": {
+    "wood": "oak",
+    "base": "black"
+   }
+  },
+  {
+   "id": "branch",
+   "builder": "vase_flowers",
+   "label": "One branch in a dark vase",
+   "x": 4.62,
+   "y": 2.36,
+   "yaw": 0,
+   "price": 30,
+   "ref": "vase and a eucalyptus branch",
+   "size": [
+    0.26,
+    0.26,
+    0.5
+   ],
+   "opts": {
+    "flowers": "eucalyptus",
+    "shape": "bottle",
+    "color": "#2f3e46"
+   }
+  },
+  {
+   "id": "dlamp",
+   "builder": "desk_lamp",
+   "label": "Black architect lamp for drawing",
+   "x": 3.98,
+   "y": 2.2,
+   "yaw": 0,
+   "price": 30,
+   "ref": "IKEA or similar, architect lamp",
+   "opts": {
+    "finish": "black"
+   }
+  },
+  {
+   "id": "art",
+   "builder": "art_supplies",
+   "label": "Pencils and gouache",
+   "x": 3.86,
+   "y": 2.52,
+   "yaw": 0,
+   "price": 0
+  },
+  {
+   "id": "sofa",
+   "builder": "sofa",
+   "label": "Small couch for two, paper-white linen",
+   "x": 2.07,
+   "y": 2.88,
+   "yaw": 90,
+   "price": 499,
+   "ref": "furniture shop, compact 2-seat sofa, at most 145 x 82",
+   "size": [
+    1.45,
+    0.82,
+    0.78
+   ],
+   "opts": {
+    "color": "#d9d0c0",
+    "weave": "linen",
+    "legs": "black"
+   }
+  },
+  {
+   "id": "cushs",
+   "builder": "cushion_leaning",
+   "label": "Cushion",
+   "x": 2.14,
+   "y": 3.26,
+   "yaw": 90,
+   "price": 18,
+   "ref": "cushion 45 x 45 with cover",
+   "opts": {
+    "color": "#2f3740",
+    "pattern": "plain"
+   }
+  },
+  {
+   "id": "rug",
+   "builder": "rug",
+   "label": "Wool rug 133 x 200, cream with dark diamonds",
+   "x": 2.53,
+   "y": 2.88,
+   "yaw": 90,
+   "price": 149,
+   "ref": "rug shop, Berber-style rug 133 x 200",
+   "size": [
+    2.0,
+    1.33,
+    0.012
+   ],
+   "opts": {
+    "style": "berber",
+    "color": "#d9d2c4"
+   }
+  },
+  {
+   "id": "canvas",
+   "builder": "canvas_ink",
+   "label": "One large picture of your own, 80 x 110",
+   "x": 2.98,
+   "y": 1.535,
+   "yaw": 180,
+   "price": 85,
+   "ref": "own picture, scanned and printed on canvas, slim black frame",
+   "z": 0.95,
+   "size": [
+    0.8,
+    0.03,
+    1.1
+   ],
+   "opts": {
+    "frame": "black"
+   }
+  },
+  {
+   "id": "herbs",
+   "builder": "plant_herbs",
+   "label": "Kitchen herbs",
+   "x": 1.62,
+   "y": 4.86,
+   "yaw": 0,
+   "price": 12,
+   "ref": "supermarket herb pots on a tray",
+   "opts": {
+    "pot": "white",
+    "tray": "wood"
+   }
+  },
+  {
+   "id": "bamboo1",
+   "builder": "plant_tub",
+   "label": "Bamboo in front of the window",
+   "x": 4.22,
+   "y": 0.66,
+   "yaw": 0,
+   "price": 55,
+   "ref": "garden centre, Fargesia bamboo about 1.5 m in a dark tub",
+   "size": [
+    0.42,
+    0.42,
+    1.55
+   ],
+   "opts": {
+    "kind": "bamboo",
+    "pot": "#4a4d52"
+   }
+  },
+  {
+   "id": "bamboo2",
+   "builder": "plant_tub",
+   "label": "Bamboo in front of the window",
+   "x": 4.66,
+   "y": 0.66,
+   "yaw": 0,
+   "price": 55,
+   "ref": "garden centre, Fargesia bamboo about 1.5 m in a dark tub",
+   "size": [
+    0.42,
+    0.42,
+    1.55
+   ],
+   "opts": {
+    "kind": "bamboo",
+    "pot": "#4a4d52"
+   }
+  },
+  {
+   "id": "bedbox1",
+   "label": "Bed box under the bed, 65 x 70 x 15",
+   "x": 4.159,
+   "y": 4.12,
+   "builder": "underbed_box",
+   "size": [
+    0.65,
+    0.7,
+    0.15
+   ],
+   "yaw": 0,
+   "price": 35,
+   "ref": "flat under-bed box with a lid and castors, at most 15 cm high (the usual 19 cm ones do not fit)",
+   "opts": {
+    "color": "oak"
+   }
+  },
+  {
+   "id": "bedbox2",
+   "label": "Bed box under the bed, 65 x 70 x 15",
+   "x": 4.845,
+   "y": 3.8,
+   "builder": "underbed_box",
+   "size": [
+    0.65,
+    0.7,
+    0.15
+   ],
+   "yaw": 0,
+   "price": 35,
+   "ref": "flat under-bed box with a lid and castors, at most 15 cm high (the usual 19 cm ones do not fit)",
+   "opts": {
+    "color": "oak"
+   }
+  },
+  {
+   "id": "bedbox3",
+   "label": "Bed box under the bed, 65 x 70 x 15",
+   "x": 5.532,
+   "y": 4.12,
+   "builder": "underbed_box",
+   "size": [
+    0.65,
+    0.7,
+    0.15
+   ],
+   "yaw": 0,
+   "price": 35,
+   "ref": "flat under-bed box with a lid and castors, at most 15 cm high (the usual 19 cm ones do not fit)",
+   "opts": {
+    "color": "oak"
+   }
+  },
+  {
+   "id": "coathooks",
+   "builder": "wall_hooks",
+   "label": "Oak coat rail with five black hooks",
+   "x": 3.65,
+   "y": 6.12,
+   "z": 1.62,
+   "size": [
+    0.8,
+    0.08,
+    0.12
+   ],
+   "price": 28,
+   "ref": "oak hook rail 80 cm with five black metal hooks",
+   "opts": {
+    "hooks": 5,
+    "style": "metal",
+    "metal": "black",
+    "wood": "oak"
+   }
+  },
+  {
+   "id": "hatshelf",
+   "builder": "wall_shelf",
+   "label": "Oak hat shelf above the hooks",
+   "x": 3.65,
+   "y": 6.12,
+   "z": 1.92,
+   "size": [
+    0.8,
+    0.16,
+    0.04
+   ],
+   "price": 25,
+   "ref": "floating oak shelf 80 x 16, concealed brackets",
+   "opts": {
+    "wood": "oak",
+    "fill": false
+   }
+  },
+  {
+   "id": "hallbench",
+   "builder": "shoe_bench",
+   "label": "Oak hall bench with a shoe rack and a linen pad",
+   "x": 3.535,
+   "y": 6.12,
+   "yaw": 270,
+   "size": [
+    0.8,
+    0.3,
+    0.45
+   ],
+   "price": 79,
+   "ref": "hallway bench 80 cm, oak, with an open shoe shelf and a seat pad",
+   "opts": {
+    "wood": "oak",
+    "fill": true,
+    "cushion": true,
+    "color": "#d8cfbe"
+   }
+  }
+ ],
+ "style": {
+  "walls": {},
+  "sheers": true
+ },
+ "light": "day",
+ "camera": "Iso"
+}

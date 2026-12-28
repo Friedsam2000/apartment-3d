@@ -1,0 +1,174 @@
+{
+ "schema": "apartment-layout-v2",
+ "title": "Draft 1a: Your cube shelf, the TV on the wall, two ink walls",
+ "items": {
+  "nightstand": {
+   "x": 5.58,
+   "y": 3.516,
+   "yaw": 270,
+   "z": 0
+  },
+  "globe_lamp": {
+   "x": 5.58,
+   "y": 3.516,
+   "yaw": 0,
+   "z": 0.52
+  },
+  "bed": {
+   "x": 4.845,
+   "y": 4.386,
+   "yaw": 90
+  },
+  "soundbar": {
+   "x": 5.86,
+   "y": 2.75,
+   "yaw": 270,
+   "z": 1.05
+  },
+  "table": {
+   "x": 2.663,
+   "y": 2.65,
+   "yaw": 90,
+   "z": 0
+  },
+  "armchair": {
+   "x": 1.7,
+   "y": 2.65,
+   "yaw": 90,
+   "z": 0
+  },
+  "chair1": {
+   "x": 2.35,
+   "y": 3.05,
+   "yaw": 0,
+   "z": 0
+  },
+  "chair2": {
+   "x": 2.85,
+   "y": 3.1,
+   "yaw": 0,
+   "z": 0
+  },
+  "chair3": {
+   "x": 3.3,
+   "y": 2.6,
+   "yaw": 270,
+   "z": 0
+  },
+  "black_drawer": {
+   "x": 1.8,
+   "y": 1.85,
+   "yaw": 180,
+   "z": 0
+  },
+  "senseo": {
+   "x": 1.8,
+   "y": 1.805,
+   "yaw": 180,
+   "z": 0.5
+  },
+  "toaster": {
+   "x": 2.95,
+   "y": 2.495,
+   "yaw": 270,
+   "z": 0.74
+  }
+ },
+ "remove": {
+  "tv": ""
+ },
+ "add": [
+  {
+   "id": "piano",
+   "builder": "piano_p225_x",
+   "label": "Yamaha P-225B on its X stand (yours)",
+   "x": 5.59,
+   "y": 2.693,
+   "yaw": 270,
+   "price": 0
+  },
+  {
+   "id": "piano_stool",
+   "builder": "piano_stool",
+   "label": "Round piano stool (yours)",
+   "x": 5.15,
+   "y": 2.9,
+   "yaw": 90,
+   "price": 0
+  },
+  {
+   "id": "headshelf",
+   "builder": "room_divider_shelf",
+   "label": "Your cube shelf behind the pillows, 123.4 x 23.8 x 124",
+   "x": 3.631,
+   "y": 4.423,
+   "yaw": 270,
+   "size": [
+    1.234,
+    0.238,
+    1.24
+   ],
+   "opts": {
+    "cols": 4,
+    "rows": 4,
+    "color": "oak",
+    "fill": true,
+    "frame": 0.024,
+    "inner": 0.013
+   },
+   "price": 123,
+   "ref": "Jpiziso cube shelf, 16 cubes, natural wood (Amazon.de, 122.99 EUR)"
+  },
+  {
+   "id": "tv2",
+   "builder": "tv_wall_mount",
+   "label": "Your TV on a bracket above the piano",
+   "x": 5.9,
+   "y": 3.058,
+   "yaw": 270,
+   "z": 1.12,
+   "price": 45,
+   "ref": "flat or swivel TV wall bracket (TV owned)",
+   "replaces": "tv"
+  },
+  {
+   "id": "ink_east",
+   "builder": "wall_paint",
+   "label": "Ink wall behind piano and TV",
+   "x": 5.94,
+   "y": 3.67,
+   "yaw": 270,
+   "price": 0,
+   "z": 0,
+   "size": [
+    2.74,
+    0.004,
+    2.42
+   ],
+   "opts": {
+    "color": "#3b4550"
+   }
+  },
+  {
+   "id": "ink_north",
+   "builder": "wall_paint",
+   "label": "Ink wall along the bed",
+   "x": 4.725,
+   "y": 5.04,
+   "yaw": 0,
+   "price": 0,
+   "z": 0,
+   "size": [
+    2.43,
+    0.004,
+    2.42
+   ],
+   "opts": {
+    "color": "#3b4550"
+   }
+  }
+ ],
+ "style": {},
+ "light": "day",
+ "camera": "Iso"
+}

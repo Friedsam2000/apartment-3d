@@ -1,0 +1,1216 @@
+{
+ "schema": "apartment-model-v1",
+ "units": "m",
+ "frame": "z up; x east-ish, y north-ish in the scan frame aligned to the walls; yaw_deg counter-clockwise from +x of the item's width axis",
+ "rooms": [
+  {
+   "id": "main",
+   "name": "Main room with kitchen niche and entrance hall",
+   "polygon": [
+    [
+     0.34,
+     1.52
+    ],
+    [
+     5.94,
+     1.52
+    ],
+    [
+     5.94,
+     5.04
+    ],
+    [
+     3.51,
+     5.04
+    ],
+    [
+     3.51,
+     5.12
+    ],
+    [
+     3.69,
+     5.12
+    ],
+    [
+     3.69,
+     7.13
+    ],
+    [
+     2.51,
+     7.13
+    ],
+    [
+     2.51,
+     5.12
+    ],
+    [
+     2.59,
+     5.12
+    ],
+    [
+     2.59,
+     5.04
+    ],
+    [
+     0.34,
+     5.04
+    ]
+   ],
+   "ceiling_height": 2.42,
+   "floor_z": 0.0
+  },
+  {
+   "id": "bath",
+   "name": "Bathroom (not scanned, size guessed)",
+   "polygon": [
+    [
+     0.34,
+     5.16
+    ],
+    [
+     2.39,
+     5.16
+    ],
+    [
+     2.39,
+     7.13
+    ],
+    [
+     0.34,
+     7.13
+    ]
+   ],
+   "ceiling_height": 2.42,
+   "floor_z": 0.0,
+   "floor": "dark stone tiles 60 x 60 (also in the shower)",
+   "guess": true,
+   "wall_tiles": {
+    "north": [
+     [
+      0.34,
+      1.24,
+      "full"
+     ],
+     [
+      1.24,
+      2.39,
+      1.2
+     ]
+    ],
+    "west": "full",
+    "east": 1.2,
+    "south": "skirting"
+   }
+  },
+  {
+   "id": "balcony",
+   "name": "Balcony (not scanned, size guessed)",
+   "polygon": [
+    [
+     0.34,
+     0.4
+    ],
+    [
+     5.94,
+     0.4
+    ],
+    [
+     5.94,
+     1.4
+    ],
+    [
+     0.34,
+     1.4
+    ]
+   ],
+   "ceiling_height": null,
+   "floor_z": 0.15,
+   "floor": "stone",
+   "outdoor": true,
+   "guess": true,
+   "railing": {
+    "type": "glass+metal",
+    "height": 1.05,
+    "sides": [
+     "south",
+     "east",
+     "west"
+    ],
+    "privacy_screen": false
+   }
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall_south",
+   "start": [
+    0.34,
+    1.52
+   ],
+   "end": [
+    5.94,
+    1.52
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_east",
+   "start": [
+    5.94,
+    1.52
+   ],
+   "end": [
+    5.94,
+    5.04
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_north_east",
+   "start": [
+    5.94,
+    5.04
+   ],
+   "end": [
+    3.69,
+    5.04
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_hall_east",
+   "start": [
+    3.69,
+    5.04
+   ],
+   "end": [
+    3.69,
+    7.13
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_hall_north",
+   "start": [
+    3.69,
+    7.13
+   ],
+   "end": [
+    2.51,
+    7.13
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_hall_west",
+   "start": [
+    2.51,
+    7.13
+   ],
+   "end": [
+    2.51,
+    5.04
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_kitchen_north",
+   "start": [
+    2.51,
+    5.04
+   ],
+   "end": [
+    0.34,
+    5.04
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  },
+  {
+   "id": "wall_west",
+   "start": [
+    0.34,
+    5.04
+   ],
+   "end": [
+    0.34,
+    1.52
+   ],
+   "height": 2.42,
+   "thickness": 0.12,
+   "room": "main"
+  }
+ ],
+ "openings": [
+  {
+   "id": "door_balcony",
+   "type": "door",
+   "wall": "wall_south",
+   "offset": 5.0325,
+   "width": 0.855,
+   "height": 2.06,
+   "sill": 0.3,
+   "swing": {
+    "hinge": "end",
+    "normal_sign": 1
+   },
+   "entrance": false
+  },
+  {
+   "id": "window_south",
+   "type": "window",
+   "wall": "wall_south",
+   "offset": 4.07,
+   "width": 1.0,
+   "height": 1.95,
+   "sill": 0.4,
+   "swing": null
+  },
+  {
+   "id": "door_entrance",
+   "type": "door",
+   "wall": "wall_hall_north",
+   "offset": 0.59,
+   "width": 0.935,
+   "height": 2.05,
+   "sill": 0.0,
+   "swing": {
+    "hinge": "end",
+    "normal_sign": 1,
+    "assumed": true
+   },
+   "entrance": true
+  },
+  {
+   "id": "door_bath",
+   "type": "door",
+   "wall": "wall_hall_west",
+   "offset": 1.48,
+   "width": 0.7,
+   "height": 2.05,
+   "sill": 0.0,
+   "swing": {
+    "hinge": "end",
+    "normal_sign": -1
+   },
+   "entrance": false
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "kitchen_base",
+   "category": "kitchen_counter",
+   "label": "kitchen counter (sink, hob)",
+   "size": [
+    1.925,
+    0.54,
+    0.9
+   ],
+   "position": [
+    1.538,
+    4.77,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "faces south",
+   "movable": false,
+   "builder": "kitchen_base"
+  },
+  {
+   "id": "kitchen_upper",
+   "category": "storage",
+   "label": "kitchen wall cabinets + open shelf",
+   "size": [
+    1.88,
+    0.34,
+    0.92
+   ],
+   "position": [
+    1.52,
+    4.87,
+    1.35
+   ],
+   "yaw_deg": 0.0,
+   "front": "faces south",
+   "movable": false,
+   "builder": "kitchen_upper"
+  },
+  {
+   "id": "radiator",
+   "category": "radiator",
+   "label": "radiator (tall)",
+   "size": [
+    0.46,
+    0.13,
+    1.55
+   ],
+   "position": [
+    5.865,
+    1.97,
+    0.5
+   ],
+   "yaw_deg": 270.0,
+   "front": "faces west",
+   "movable": false,
+   "builder": "radiator"
+  },
+  {
+   "id": "kitchen_end_panel",
+   "category": "storage",
+   "label": "full-height end panel west of the kitchen run",
+   "size": [
+    0.235,
+    0.58,
+    2.42
+   ],
+   "position": [
+    0.458,
+    4.75,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "faces south",
+   "movable": false,
+   "builder": "kitchen_end_panel"
+  },
+  {
+   "id": "shower",
+   "category": "bath",
+   "label": "walk-in shower with glass wall and slot drain",
+   "size": [
+    0.9,
+    1.3,
+    2.0
+   ],
+   "position": [
+    0.79,
+    6.48,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": false,
+   "builder": "shower",
+   "room": "bath",
+   "walkable": true,
+   "opts": {
+    "glass": 1.1
+   }
+  },
+  {
+   "id": "toilet",
+   "category": "bath",
+   "label": "toilet, wall-hung",
+   "size": [
+    0.36,
+    0.54,
+    1.12
+   ],
+   "position": [
+    1.5,
+    6.86,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": false,
+   "builder": "toilet_wall",
+   "room": "bath"
+  },
+  {
+   "id": "bath_sink",
+   "category": "bath",
+   "label": "washbasin on a two-door cabinet",
+   "size": [
+    0.6,
+    0.45,
+    0.85
+   ],
+   "position": [
+    2.08,
+    6.905,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": false,
+   "builder": "bath_sink",
+   "room": "bath"
+  },
+  {
+   "id": "bath_cabinet",
+   "category": "wall",
+   "label": "mirror cabinet with lamp",
+   "size": [
+    0.6,
+    0.15,
+    0.72
+   ],
+   "position": [
+    2.08,
+    7.055,
+    1.18
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": false,
+   "builder": "bath_cabinet",
+   "room": "bath",
+   "mount": "wall"
+  },
+  {
+   "id": "kitchen_rail",
+   "category": "wall",
+   "label": "utensil rail with cups (under the wall cabinets)",
+   "size": [
+    1.35,
+    0.11,
+    0.24
+   ],
+   "position": [
+    1.45,
+    4.985,
+    1.02
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": false,
+   "builder": "kitchen_rail",
+   "mount": "wall"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "bed",
+   "category": "bed",
+   "label": "bed 130x219",
+   "size": [
+    1.3,
+    2.19,
+    0.55
+   ],
+   "position": [
+    5.29,
+    3.935,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "foot end faces south, headboard on the north wall",
+   "movable": true,
+   "clearance_under": 0.19,
+   "builder": "bed"
+  },
+  {
+   "id": "nightstand",
+   "category": "storage",
+   "label": "nightstand with drawer",
+   "size": [
+    0.44,
+    0.4,
+    0.52
+   ],
+   "position": [
+    4.4,
+    4.82,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "drawer faces south",
+   "movable": true,
+   "builder": "nightstand"
+  },
+  {
+   "id": "armchair",
+   "category": "chair",
+   "label": "armchair with sheepskin",
+   "size": [
+    0.63,
+    0.58,
+    0.8
+   ],
+   "position": [
+    5.455,
+    2.525,
+    0.0
+   ],
+   "yaw_deg": 270.0,
+   "front": "faces west",
+   "movable": true,
+   "builder": "armchair"
+  },
+  {
+   "id": "table",
+   "category": "table",
+   "label": "white table 75 x 125.5",
+   "size": [
+    0.75,
+    1.255,
+    0.74
+   ],
+   "position": [
+    2.755,
+    2.228,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "short sides at north and south",
+   "movable": true,
+   "clearance_under": 0.62,
+   "builder": "table"
+  },
+  {
+   "id": "chair1",
+   "category": "chair",
+   "label": "white shell chair",
+   "size": [
+    0.42,
+    0.45,
+    0.82
+   ],
+   "position": [
+    2.375,
+    2.375,
+    0.0
+   ],
+   "yaw_deg": 90.0,
+   "front": "faces east (to the table)",
+   "movable": true,
+   "light": true,
+   "builder": "chair"
+  },
+  {
+   "id": "chair2",
+   "category": "chair",
+   "label": "white shell chair",
+   "size": [
+    0.42,
+    0.45,
+    0.82
+   ],
+   "position": [
+    2.805,
+    2.675,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": "faces south (to the table)",
+   "movable": true,
+   "light": true,
+   "builder": "chair"
+  },
+  {
+   "id": "chair3",
+   "category": "chair",
+   "label": "white shell chair",
+   "size": [
+    0.42,
+    0.45,
+    0.82
+   ],
+   "position": [
+    3.175,
+    2.225,
+    0.0
+   ],
+   "yaw_deg": 270.0,
+   "front": "faces west (to the table)",
+   "movable": true,
+   "light": true,
+   "builder": "chair"
+  },
+  {
+   "id": "tv",
+   "category": "television",
+   "label": "TV on the step",
+   "size": [
+    1.2,
+    0.13,
+    0.7
+   ],
+   "position": [
+    4.15,
+    1.615,
+    0.3
+   ],
+   "yaw_deg": 180.0,
+   "front": "screen faces north",
+   "movable": true,
+   "on": "step_upper",
+   "required": true,
+   "builder": "tv"
+  },
+  {
+   "id": "black_drawer",
+   "category": "storage",
+   "label": "black 2-drawer chest (Senseo on top)",
+   "size": [
+    0.38,
+    0.47,
+    0.5
+   ],
+   "position": [
+    2.19,
+    1.785,
+    0.0
+   ],
+   "yaw_deg": 180.0,
+   "front": "drawers face north",
+   "movable": true,
+   "builder": "black_drawer"
+  },
+  {
+   "id": "shoe_chest",
+   "category": "storage",
+   "label": "chest of drawers (hall)",
+   "size": [
+    0.57,
+    0.37,
+    0.9
+   ],
+   "position": [
+    3.49,
+    5.84,
+    0.0
+   ],
+   "yaw_deg": 270.0,
+   "front": "faces west",
+   "movable": true,
+   "builder": "shoe_chest"
+  },
+  {
+   "id": "shoe_shelf",
+   "category": "storage",
+   "label": "open shoe shelf (hall)",
+   "size": [
+    0.38,
+    0.27,
+    1.03
+   ],
+   "position": [
+    3.54,
+    6.32,
+    0.0
+   ],
+   "yaw_deg": 270.0,
+   "front": "faces west",
+   "movable": true,
+   "builder": "shoe_shelf"
+  },
+  {
+   "id": "rack",
+   "category": "storage",
+   "label": "wire rack with microwave",
+   "size": [
+    0.58,
+    0.36,
+    1.05
+   ],
+   "position": [
+    0.52,
+    4.15,
+    0.0
+   ],
+   "yaw_deg": 90.0,
+   "front": "faces east",
+   "movable": true,
+   "builder": "rack"
+  },
+  {
+   "id": "bin",
+   "category": "storage",
+   "label": "pedal bin",
+   "size": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "position": [
+    0.89,
+    3.83,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "light": true,
+   "builder": "bin"
+  },
+  {
+   "id": "rug_diamond",
+   "category": "rug",
+   "label": "rug, black diamonds",
+   "size": [
+    0.94,
+    0.68,
+    0.01
+   ],
+   "position": [
+    3.95,
+    2.31,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "builder": "rug_diamond"
+  },
+  {
+   "id": "rug_runner",
+   "category": "rug",
+   "label": "striped runner",
+   "size": [
+    1.5,
+    0.73,
+    0.01
+   ],
+   "position": [
+    5.07,
+    2.465,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "builder": "rug_runner"
+  },
+  {
+   "id": "step_upper",
+   "category": "storage",
+   "label": "step platform, upper tier (TV stands here)",
+   "size": [
+    2.2,
+    0.26,
+    0.3
+   ],
+   "position": [
+    4.7,
+    1.65,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "walkable": true,
+   "builder": "step_upper"
+  },
+  {
+   "id": "step_lower",
+   "category": "storage",
+   "label": "step platform, lower tier",
+   "size": [
+    2.2,
+    0.25,
+    0.16
+   ],
+   "position": [
+    4.7,
+    1.905,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "walkable": true,
+   "builder": "step_lower"
+  },
+  {
+   "id": "senseo",
+   "category": "appliance",
+   "label": "Philips Senseo coffee machine",
+   "size": [
+    0.28,
+    0.28,
+    0.35
+   ],
+   "position": [
+    2.19,
+    1.74,
+    0.5
+   ],
+   "yaw_deg": 180.0,
+   "front": "faces north",
+   "movable": true,
+   "on": "black_drawer",
+   "small": true,
+   "builder": "senseo"
+  },
+  {
+   "id": "lamp",
+   "category": "lamp",
+   "label": "floor lamp (white paper cylinder)",
+   "size": [
+    0.2,
+    0.25,
+    1.45
+   ],
+   "position": [
+    3.24,
+    1.655,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "opts": {
+    "santa": false
+   },
+   "builder": "lamp"
+  },
+  {
+   "id": "wardrobe_a",
+   "category": "storage",
+   "label": "wardrobe unit A (2 doors, 100 x 60 x 236)",
+   "size": [
+    1.0,
+    0.6,
+    2.36
+   ],
+   "position": [
+    0.64,
+    2.08,
+    0.0
+   ],
+   "yaw_deg": 90.0,
+   "front": null,
+   "movable": true,
+   "builder": "wardrobe_unit",
+   "heavy": true
+  },
+  {
+   "id": "wardrobe_b",
+   "category": "storage",
+   "label": "wardrobe unit B (2 doors, 100 x 60 x 236)",
+   "size": [
+    1.0,
+    0.6,
+    2.36
+   ],
+   "position": [
+    0.64,
+    3.08,
+    0.0
+   ],
+   "yaw_deg": 90.0,
+   "front": null,
+   "movable": true,
+   "builder": "wardrobe_unit",
+   "heavy": true
+  },
+  {
+   "id": "floor_mirror",
+   "category": "decor",
+   "label": "floor mirror, leaning (white frame)",
+   "size": [
+    0.45,
+    0.15,
+    1.8
+   ],
+   "position": [
+    1.38,
+    1.6,
+    0.0
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "standing_mirror",
+   "small": false
+  },
+  {
+   "id": "slat_panel",
+   "category": "wall",
+   "label": "wood-slat wall panel (decoration)",
+   "size": [
+    0.4,
+    0.03,
+    2.25
+   ],
+   "position": [
+    2.0,
+    1.535,
+    0.1
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "slat_panel",
+   "mount": "wall"
+  },
+  {
+   "id": "mirror",
+   "category": "decor",
+   "label": "floor mirror, leaning (white frame, hooks on the back)",
+   "size": [
+    0.42,
+    0.12,
+    1.65
+   ],
+   "position": [
+    3.625,
+    5.34,
+    0.0
+   ],
+   "yaw_deg": 270.0,
+   "front": null,
+   "movable": true,
+   "builder": "standing_mirror"
+  },
+  {
+   "id": "soundbar",
+   "category": "appliance",
+   "label": "soundbar",
+   "size": [
+    0.9,
+    0.1,
+    0.06
+   ],
+   "position": [
+    4.4,
+    1.87,
+    0.16
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "soundbar",
+   "on": "step_lower",
+   "small": true
+  },
+  {
+   "id": "subwoofer",
+   "category": "appliance",
+   "label": "subwoofer",
+   "size": [
+    0.2,
+    0.38,
+    0.4
+   ],
+   "position": [
+    3.48,
+    1.79,
+    0.0
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "subwoofer"
+  },
+  {
+   "id": "toaster",
+   "category": "appliance",
+   "label": "toaster (white)",
+   "size": [
+    0.28,
+    0.18,
+    0.19
+   ],
+   "position": [
+    2.6,
+    1.78,
+    0.74
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "toaster",
+   "on": "table",
+   "small": true
+  },
+  {
+   "id": "welcome_mat",
+   "category": "rug",
+   "label": "WELCOME door mat",
+   "size": [
+    0.6,
+    0.28,
+    0.012
+   ],
+   "position": [
+    5.36,
+    1.66,
+    0.3
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "welcome_mat",
+   "on": "step_upper",
+   "small": true
+  },
+  {
+   "id": "globe_lamp",
+   "category": "lamp",
+   "label": "glass globe lamp",
+   "size": [
+    0.26,
+    0.26,
+    0.24
+   ],
+   "position": [
+    4.4,
+    4.84,
+    0.52
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "builder": "globe_lamp",
+   "on": "nightstand",
+   "small": true
+  },
+  {
+   "id": "balcony_table",
+   "category": "table",
+   "label": "balcony folding table (wood)",
+   "size": [
+    0.6,
+    0.6,
+    0.72
+   ],
+   "position": [
+    3.2,
+    0.88,
+    0.15
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "builder": "folding_table",
+   "room": "balcony"
+  },
+  {
+   "id": "balcony_chair1",
+   "category": "chair",
+   "label": "balcony folding chair (wood)",
+   "size": [
+    0.44,
+    0.5,
+    0.8
+   ],
+   "position": [
+    2.58,
+    0.88,
+    0.15
+   ],
+   "yaw_deg": 90.0,
+   "front": null,
+   "movable": true,
+   "builder": "folding_chair",
+   "room": "balcony",
+   "light": true
+  },
+  {
+   "id": "balcony_chair2",
+   "category": "chair",
+   "label": "balcony folding chair (wood)",
+   "size": [
+    0.44,
+    0.5,
+    0.8
+   ],
+   "position": [
+    3.82,
+    0.88,
+    0.15
+   ],
+   "yaw_deg": 270.0,
+   "front": null,
+   "movable": true,
+   "builder": "folding_chair",
+   "room": "balcony",
+   "light": true
+  },
+  {
+   "id": "balcony_planter",
+   "category": "plant",
+   "label": "white planter box",
+   "size": [
+    0.6,
+    0.22,
+    0.55
+   ],
+   "position": [
+    5.45,
+    0.56,
+    0.15
+   ],
+   "yaw_deg": 0.0,
+   "front": null,
+   "movable": true,
+   "builder": "planter_box",
+   "room": "balcony"
+  },
+  {
+   "id": "bath_shelf",
+   "category": "storage",
+   "label": "small white side table with drawer",
+   "size": [
+    0.46,
+    0.35,
+    0.7
+   ],
+   "position": [
+    0.62,
+    5.335,
+    0.0
+   ],
+   "yaw_deg": 180.0,
+   "front": null,
+   "movable": true,
+   "builder": "bath_shelf",
+   "room": "bath"
+  }
+ ],
+ "rules": {
+  "walkway_min_m": 0.6,
+  "walkway_comfort_m": 0.8,
+  "access_depth_m": 0.6
+ },
+ "wall_stubs": [
+  {
+   "id": "hall_frame_east",
+   "label": "frame at the hall opening, bed side",
+   "wall": "wall_north_east",
+   "rect": [
+    3.51,
+    5.04,
+    3.69,
+    5.12
+   ],
+   "faces": [
+    "south",
+    "west",
+    "north"
+   ]
+  },
+  {
+   "id": "hall_frame_west",
+   "label": "frame at the hall opening, kitchen side",
+   "wall": "wall_kitchen_north",
+   "rect": [
+    2.51,
+    5.04,
+    2.59,
+    5.12
+   ],
+   "faces": [
+    "south",
+    "east",
+    "north"
+   ]
+  }
+ ]
+}
