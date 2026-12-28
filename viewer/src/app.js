@@ -627,9 +627,9 @@ function askBox(title, ok, fill) {          // small dialog of the web page: one
 }
 const openId = () => { const k = current.key || ''; return k.startsWith('shared:') && shared[k.slice(7)] ? k.slice(7) : ''; };          // the shared draft that is open
 const editor = () => store.get('editor') === '1';                                                                     // was logged in on this device: shows the delete button
-function saveForAll(name, back) {          // back = just returned from the login: save at once, never go there twice
+function saveForAll(name, back) {          // back = just returned from the login: save at once; if the login was broken off, only a new tap on Save goes there again
   const own = openId(); askBox('Save for everybody', async name => {
-    let d; try { d = await draftsApi('POST', 'edit/drafts', { name, layout: exportLayout(), ...(own ? { id: own } : {}) }); } catch (e) { if (e.login && !back) { commit(); login({ save: name }); await new Promise(() => { }); } throw e; }
+    let d; try { d = await draftsApi('POST', 'edit/drafts', { name, layout: exportLayout(), ...(own ? { id: own } : {}) }); } catch (e) { const auto = back; back = false; if (e.login && !auto) { commit(); login({ save: name }); await new Promise(() => { }); } throw e; }
     store.set('editor', '1'); await listShared(); await openShared(d.id); current.key = 'shared:' + d.id; current.title = d.name; fillLayouts(); commit(); markClean(); renderDesign();
   }, name || (own ? shared[own].name : ''));
   if (back) document.querySelector('.askbox .pri').click();
