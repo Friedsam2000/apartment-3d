@@ -288,9 +288,9 @@
    "height": 2.05,
    "sill": 0.0,
    "swing": {
-    "hinge": "end",
+    "hinge": "start",
     "normal_sign": 1,
-    "assumed": true
+    "max_deg": 70
    },
    "entrance": true
   },

@@ -15,7 +15,7 @@
 //                                  balcony_west (room 'balcony', the railing; the south one owns both corner posts).
 //   ceiling,                       THREE.Group: ceiling planes of main room + bath and the downlight discs
 //   lights: [{ position: Vector3 (three.js coords), intensity, color }],
-//   doors: [{ id, pivot, swingDir }], setDoorsOpen(t)      pivot.rotation.y = swingDir * PI/2 * t  (t = 0 closed .. 1 open)
+//   doors: [{ id, pivot, swingDir, max }], setDoorsOpen(t)      pivot.rotation.y = swingDir * max * t  (t = 0 closed .. 1 open)
 //   floors: { main, bath, balcony }                        the floor meshes (top faces)
 //   setStyle(style)                style = { walls: { all: '#hex', <wall id>: '#hex' }, ceiling: '#hex',
 //                                  floor: 'greige' | 'oak' | 'light' | 'dark' | 'herringbone', curtains: '#hex' | 'none',
@@ -387,7 +387,7 @@ export function buildShell(model, ctx) {
     }
   }
   function doorPivot(wg, op, zAxis) {
-    const sw = op.o.swing || { hinge: 'end', normal_sign: 1 };   // from the model; the entrance's hinge side is a guess
+    const sw = op.o.swing || { hinge: 'end', normal_sign: 1 };   // from the model
     const ns = sw.normal_sign >= 0 ? 1 : -1;                     // +1: into the room (-z of the wall frame)
     const eSign = sw.hinge === 'start' ? 1 : -1;                 // direction from the hinge across the leaf (wall-local x)
     const gap = 0.003, L = op.cu1 - op.cu0 - 2 * gap;
@@ -397,7 +397,7 @@ export function buildShell(model, ctx) {
     const PB = Batch(pivot);
     // pb: box in the leaf frame: a along the leaf from the hinge (0..L), y up, d = depth from the swing-side face
     const pb = (m, a0, a1, y0, y1, d0, d1) => { const xa = eSign * a0, xb = eSign * a1, za = ns * d0, zb = ns * d1; PB.box(m, Math.min(xa, xb), Math.max(xa, xb), y0, y1, Math.min(za, zb), Math.max(za, zb)); };
-    doors.push({ id: op.o.id, pivot, swingDir: eSign * ns });
+    doors.push({ id: op.o.id, pivot, swingDir: eSign * ns, max: (sw.max_deg || 90) / 180 * Math.PI });
     return { pivot, PB, pb, ns, eSign, L };
   }
   function buildOpening(wg, B, op) {
@@ -746,7 +746,7 @@ export function buildShell(model, ctx) {
   // ---- doors animation ---------------------------------------------------------------------------------------------------------
   function setDoorsOpen(t) {
     const k = Math.max(0, Math.min(1, t));
-    for (const d of doors) d.pivot.rotation.y = d.swingDir * (Math.PI / 2) * k;
+    for (const d of doors) d.pivot.rotation.y = d.swingDir * d.max * k;
   }
   setDoorsOpen(0);
 

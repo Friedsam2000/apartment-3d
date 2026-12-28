@@ -252,7 +252,7 @@ const DOORS = MODEL.openings.filter(o => o.type === 'door').map(o => {
   let zone;
   if (o.swing && o.swing.hinge) {     // quarter disc swept by the leaf
     const H = o.swing.hinge === 'start' ? j0 : j1, dirC = o.swing.hinge === 'start' ? u : [-u[0], -u[1]], dirO = [n[0] * sign, n[1] * sign];
-    zone = [H]; for (let i = 0; i <= 8; i++) { const t = i / 8 * Math.PI / 2; zone.push([H[0] + (dirC[0] * Math.cos(t) + dirO[0] * Math.sin(t)) * W, H[1] + (dirC[1] * Math.cos(t) + dirO[1] * Math.sin(t)) * W]); }
+    zone = [H]; for (let i = 0; i <= 8; i++) { const t = i / 8 * rad(o.swing.max_deg || 90); zone.push([H[0] + (dirC[0] * Math.cos(t) + dirO[0] * Math.sin(t)) * W, H[1] + (dirC[1] * Math.cos(t) + dirO[1] * Math.sin(t)) * W]); }
   } else zone = [j0, j1, [j1[0] + n[0] * sign * W, j1[1] + n[1] * sign * W], [j0[0] + n[0] * sign * W, j0[1] + n[1] * sign * W]];
   return { o, c, u, n, sign, w: W, zone, z0: o.sill || 0, z1: (o.sill || 0) + o.height, assumed: !o.swing || !!o.swing.assumed, name: o.id.replace('door_', '') };
 });
@@ -481,7 +481,10 @@ body.clean #aptmini>*,body.clean #aptselchip>*{pointer-events:auto}
 body.clean #aptmini select{flex:0 1 auto;min-width:0;height:42px;max-width:420px!important;font-size:16px;text-overflow:ellipsis;box-sizing:border-box;border-radius:21px}
 body.clean #aptmini button,body.clean #aptselchip button{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:19px;line-height:1}
 body.clean #aptselchip{bottom:calc(env(safe-area-inset-bottom) + 18px);padding:5px;border-radius:26px;gap:4px}body.clean #aptselchip button{border-color:transparent;background:transparent}
-body.clean .svtext{display:none}
+body.clean #aptmini button,body.clean #aptselchip button{display:flex;align-items:center;justify-content:center}
+.askbox{position:fixed;inset:0;z-index:80;background:#0005;display:flex;align-items:flex-start;justify-content:center;padding-top:22vh}.askbox>div{background:#fff;color:#22252a;border-radius:20px;padding:20px;width:min(320px,calc(100vw - 72px));font:16px system-ui,sans-serif;box-shadow:0 8px 40px #0004}
+.askbox input{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:10px 14px;font:16px system-ui,sans-serif;color:#22252a;background:#f4f3f0;border:1px solid #d6d3cc;border-radius:12px}.askrow{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.askrow .b{font:16px system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:21px;background:#eceae5;color:#22252a;border:0}.askrow .b.pri{background:#22252a;color:#fff}.askrow .b:disabled{opacity:.5}
 #aptmini button:disabled{opacity:.45;cursor:default} #aptmini button.dirty{background:#2f6f4e;color:#fff;border-color:#2f6f4e}
 #aptselchip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:12;display:none;gap:8px;align-items:center;background:#fffffff0;border-radius:24px;padding:6px 8px 6px 16px;box-shadow:0 1px 6px #0003;font:14px system-ui,sans-serif;color:#22252a}
 #aptselchip button{box-shadow:none;padding:5px 12px}
@@ -561,18 +564,37 @@ const hist = []; let hi = -1, histLock = false;
 // clean state: the snapshot of the draft as it was picked or last saved; "dirty" = the view differs from it (Save / Reset draft light up)
 let cleanSnap = null; const dirtyHooks = [];
 const isDirty = () => cleanSnap !== null && hi >= 0 && hist[hi] !== cleanSnap;
-function markClean() { cleanSnap = hi >= 0 ? hist[hi] : null; updateUndoButtons(); }
-function commit() { if (histLock) return; const s = JSON.stringify(exportLayout()); if (hist[hi] === s) return; hist.length = hi + 1; hist.push(s); if (hist.length > 120) hist.shift(); hi = hist.length - 1; updateUndoButtons(); store.set('autosave', JSON.stringify({ key: current.key, layout: JSON.parse(s) })); }
-function undo(d) { const n = hi + d; if (n < 0 || n >= hist.length) return; hi = n; histLock = true; applyLayout(JSON.parse(hist[hi]), { key: current.key, keepLight: true }); histLock = false; updateUndoButtons(); }
+function markClean() { cleanSnap = hi >= 0 ? hist[hi] : null; updateUndoButtons(); keep(); }
+function keep() { if (hi >= 0) store.set('autosave', JSON.stringify({ key: current.key, layout: JSON.parse(hist[hi]), dirty: isDirty() })); }
+function commit() { if (histLock) return; const s = JSON.stringify(exportLayout()); if (hist[hi] === s) return; hist.length = hi + 1; hist.push(s); if (hist.length > 120) hist.shift(); hi = hist.length - 1; updateUndoButtons(); keep(); }
+function undo(d) { const n = hi + d; if (n < 0 || n >= hist.length) return; hi = n; histLock = true; applyLayout(JSON.parse(hist[hi]), { key: current.key, keepLight: true }); histLock = false; updateUndoButtons(); keep(); }
 function changed() { runChecks(); renderInspector(true); }
+const layoutOf = key => key === '' ? null : key.startsWith('user:') ? userLayouts()[key.slice(5)] : key.startsWith('shared:') ? (shared[key.slice(7)] || {}).layout : LAYOUTS[key];
+// web page only: "Save" puts the draft on the server for everybody (API: /apart/api/drafts). Everybody opens them; saving and deleting (/apart/api/edit/...) need the login by e-mail code.
+const shared = {};           // id -> { name, layout once it was opened }
+let savingOpen = false;      // said by the server; without it "Save" keeps the draft in this browser
+async function draftsApi(method = 'GET', path = 'drafts', body) {
+  const r = await fetch('/apart/api/' + path, { method, cache: 'no-store', redirect: 'manual', ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
+  if (r.type === 'opaqueredirect' || r.status === 401) throw Object.assign(new Error('login'), { login: true });
+  const d = await r.json(); if (!r.ok) throw new Error(d.error || r.status); if (path === 'drafts' && method === 'GET') savingOpen = r.headers.get('X-Saving') === 'open'; return d;
+}
+function login(then) { store.set('afterlogin', JSON.stringify(then)); location.href = '/apart/api/edit/login'; }      // the moves are kept by the autosave; afterLogin() goes on where it stopped
+async function listShared() {
+  const l = await draftsApi(); for (const id of Object.keys(shared)) if (!l.some(d => d.id === id)) delete shared[id];
+  for (const d of l) shared[d.id] = { ...shared[d.id], name: d.name }; fillLayouts();
+}
+async function openShared(id) { const d = await draftsApi('GET', 'drafts/' + id); shared[id] = { ...shared[id], name: d.name, layout: { ...d.layout, title: d.name } }; }
+async function pickLayout(key) {
+  if (key.startsWith('shared:')) { try { await openShared(key.slice(7)); } catch (e) { note('This draft could not be opened.', true, true); laySel.value = current.key || ''; return; } }
+  loadLayout(key);
+}
 function loadLayout(key) {
-  const user = userLayouts();
-  const L = key === '' ? null : (key.startsWith('user:') ? user[key.slice(5)] : LAYOUTS[key]);
+  const L = layoutOf(key);
   applyLayout(L, { key }); hist.length = 0; hi = -1; commit(); markClean(); if (L && L.camera && VIEWS[L.camera]) VIEWS[L.camera]();
 }
 // back to the picked draft (or saved layout) as it was; stays in the undo history, so Ctrl+Z brings the changes back
 function resetDraft() {
-  const key = current.key || '', L = key === '' ? null : (key.startsWith('user:') ? userLayouts()[key.slice(5)] : LAYOUTS[key]);
+  const key = current.key || '', L = layoutOf(key);
   if (key && !L) { note('This layout is no longer in the list.', true); return; }
   applyLayout(L ? clone(L) : null, { key, keepLight: true }); commit();
   note('Back to "' + (current.title || 'Today') + '" as it was. Ctrl+Z brings your changes back.');
@@ -586,18 +608,39 @@ function fillLayouts() {
   laySel.innerHTML = ''; const add = (v, t, par) => { const o = el('option', { value: v }); o.textContent = t; (par || laySel).appendChild(o); };
   add('', 'Today (as scanned)');
   const g1 = el('optgroup', { label: 'Drafts' }); for (const k of Object.keys(LAYOUTS)) add(k, LAYOUTS[k].title || k, g1); if (g1.children.length) laySel.appendChild(g1);
+  const sh = Object.entries(shared), g3 = el('optgroup', { label: 'From everybody' }); for (const [id, d] of sh) add('shared:' + id, d.name, g3); if (sh.length) laySel.appendChild(g3);
   const u = userLayouts(), g2 = el('optgroup', { label: 'My layouts (saved in this browser)' }); for (const k of Object.keys(u)) add('user:' + k, k, g2); if (g2.children.length) laySel.appendChild(g2);
   laySel.value = current.key || '';
 }
-laySel.onchange = () => loadLayout(laySel.value);
+laySel.onchange = () => pickLayout(laySel.value);
 btn('Save as…', () => saveAs(), bar, '', 'Save the current state under a name (kept in this browser)');
 const undoB = btn('↶', () => undo(-1), bar, '', 'Undo (Ctrl+Z)'), redoB = btn('↷', () => undo(1), bar, '', 'Redo (Ctrl+Y)');
 function updateUndoButtons() { undoB.disabled = hi <= 0; redoB.disabled = hi >= hist.length - 1; const d = isDirty(); for (const f of dirtyHooks) f(d); }
 const cmpB = btn('Compare with the scan', () => toggleCompare(), bar, '', 'Show the flat as the scan of 18 December has it, press again to come back (C)');
 bar.appendChild(el('span', { class: 'sep' }));
+function askBox(title, ok, fill) {          // small dialog of the web page: one line, Cancel and one button; stays open when the server says no
+  const box = el('div', { class: 'askbox' }), d = el('div'), b = el('div', { class: 'askrow' }); d.appendChild(el('b', {}, esc(title))); const inp = fill === undefined ? null : el('input', { type: 'text', maxLength: 40, id: 'sv_name' });
+  if (inp) { inp.setAttribute('placeholder', 'Name'); inp.setAttribute('maxlength', '40'); inp.value = fill; d.appendChild(inp); } d.appendChild(b); box.appendChild(d); document.body.appendChild(box);
+  btn('Cancel', () => box.remove(), b);
+  const go = btn(inp ? 'Save' : 'Delete', async () => { if (inp && !inp.value.trim()) { inp.focus(); return; } go.disabled = true; try { await ok(inp && inp.value.trim()); box.remove(); } catch (e) { go.disabled = false; note(inp ? 'Saving did not work. Please try again.' : 'Deleting did not work. Please try again.', true, true); } }, b, 'pri');
+  box.onclick = e => { if (e.target === box) box.remove(); }; box.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') box.remove(); if (e.key === 'Enter' && inp && e.target === inp) go.click(); }; if (inp) { inp.focus(); inp.select(); }
+}
+const openId = () => { const k = current.key || ''; return k.startsWith('shared:') && shared[k.slice(7)] ? k.slice(7) : ''; };          // the shared draft that is open
+const editor = () => store.get('editor') === '1';                                                                     // was logged in on this device: shows the delete button
+function saveForAll(name, back) {          // back = just returned from the login: save at once, never go there twice
+  const own = openId(); askBox('Save for everybody', async name => {
+    let d; try { d = await draftsApi('POST', 'edit/drafts', { name, layout: exportLayout(), ...(own ? { id: own } : {}) }); } catch (e) { if (e.login && !back) { commit(); login({ save: name }); await new Promise(() => { }); } throw e; }
+    store.set('editor', '1'); await listShared(); await openShared(d.id); current.key = 'shared:' + d.id; current.title = d.name; fillLayouts(); commit(); markClean(); renderDesign();
+  }, name || (own ? shared[own].name : ''));
+  if (back) document.querySelector('.askbox .pri').click();
+}
+function deleteShared() { const own = openId(); if (own) askBox(`Delete “${shared[own].name}”?`, async () => {
+  try { await draftsApi('DELETE', 'edit/drafts/' + own); } catch (e) { if (e.login) { login({ open: own }); await new Promise(() => { }); } throw e; }
+  delete shared[own]; loadLayout(LAYOUTS[DEFAULT_LAYOUT] ? DEFAULT_LAYOUT : ''); listShared().catch(() => { }); }); }
 function saveAs() {
+  if (CLEAN && savingOpen && !hash.get('test')) return saveForAll();
   const box = el('div', { style: 'position:fixed;inset:0;z-index:80;background:#0009;display:flex;align-items:center;justify-content:center' });
-  const d = el('div', { style: 'background:#1b1f27;padding:18px;border-radius:10px;color:#e4e7ec;width:340px' }, '<div style="font-weight:600;margin-bottom:4px">Save layout as</div><div class="svtext" style="font-size:12px;color:#a9b0bd;margin-bottom:8px">Kept in this browser, under \u201cMy layouts\u201d in the list. The same name replaces the earlier save.</div><input id="sv_name" type="text" style="width:100%;box-sizing:border-box;padding:7px;border-radius:6px;border:1px solid #3d4452;background:#0f1116;color:#eee;font:14px system-ui"><div style="margin-top:10px;display:flex;gap:6px;justify-content:flex-end" id="sv_b"></div>');
+  const d = el('div', { style: 'background:#1b1f27;padding:18px;border-radius:10px;color:#e4e7ec;width:340px' }, '<div style="font-weight:600;margin-bottom:4px">Save layout as</div><div style="font-size:12px;color:#a9b0bd;margin-bottom:8px">Kept in this browser, under \u201cMy layouts\u201d in the list. The same name replaces the earlier save.</div><input id="sv_name" type="text" style="width:100%;box-sizing:border-box;padding:7px;border-radius:6px;border:1px solid #3d4452;background:#0f1116;color:#eee;font:14px system-ui"><div style="margin-top:10px;display:flex;gap:6px;justify-content:flex-end" id="sv_b"></div>');
   box.appendChild(d); document.body.appendChild(box); const inp = d.querySelector('#sv_name'); inp.value = current.key.startsWith('user:') ? current.key.slice(5) : (current.title && current.key ? current.title + ' (mine)' : 'My layout'); inp.focus(); inp.select();
   const ok = () => { const n = inp.value.trim(); if (!n) return; const u = userLayouts(); current.title = n; u[n] = exportLayout(); store.set('layouts', JSON.stringify(u)); current.key = 'user:' + n; fillLayouts(); box.remove();
     commit(); markClean();
@@ -1091,18 +1134,22 @@ const SIMPLE = SIMPLE_REQ && (!MOBILE || CLEAN);
 if (SIMPLE) {
   document.body.classList.add('simple'); showZones = false; showDims = false; refreshOverlays();
   const mini = el('div', { id: 'aptmini' }); document.body.appendChild(mini); mini.appendChild(laySel); laySel.title = 'Pick a draft'; laySel.style.maxWidth = 'none';
-  btn(CLEAN ? '⌂' : 'Reset view', () => { corner = 0; VIEWS['Iso'](); }, mini, '', 'Back to the overview');
-  const resetB = btn(CLEAN ? '↺' : '↺ Reset draft', () => resetDraft(), mini, '', 'Put every piece back where this draft has it (Ctrl+Z brings your changes back)');
-  const saveB = btn(CLEAN ? '✓' : 'Save', () => saveAs(), mini, '', 'Save your changed version; it appears in the list under "My layouts"');
-  if (CLEAN) { document.body.classList.add('clean'); dirtyHooks.push(d => { resetB.style.display = saveB.style.display = d ? '' : 'none'; }); }
+  // round buttons of the web page: drawn icons, the name of the button for screen readers and as a tooltip
+  const ICON = { home: 'M4 11 12 4l8 7M6.5 9.5V19h11V9.5', reset: 'M18 6 10 12l8 6zM6 6v12', undo: 'M9 14 4 9l5-5M4 9h10a5.5 5.5 0 0 1 0 11h-3', save: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4', left: 'M4 4v5h5M4.6 9A8 8 0 1 1 4 12.5', right: 'M20 4v5h-5M19.4 9A8 8 0 1 0 20 12.5', trash: 'M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5', close: 'M6 6l12 12M18 6 6 18' };
+  const cbtn = (icon, text, fn, parent, title) => { const b = btn(CLEAN ? '' : text, fn, parent, '', title); if (CLEAN) { b.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[icon]}"/></svg>`; b.setAttribute('aria-label', title); b.dataset.icon = icon; } return b; };
+  cbtn('home', 'Reset view', () => { corner = 0; VIEWS['Iso'](); }, mini, 'Back to the overview');
+  const undoS = CLEAN ? cbtn('undo', '', () => undo(-1), mini, 'Undo the last step') : null;
+  const resetB = cbtn('reset', '↺ Reset draft', () => resetDraft(), mini, CLEAN ? 'Undo everything' : 'Put every piece back where this draft has it (Ctrl+Z brings your changes back)');
+  const saveB = cbtn('save', 'Save', () => saveAs(), mini, CLEAN ? 'Save for everybody' : 'Save your changed version; it appears in the list under "My layouts"');
+  if (CLEAN) { document.body.classList.add('clean'); const delS = cbtn('trash', '', () => deleteShared(), mini, 'Delete this draft for everybody'); dirtyHooks.push(d => { undoS.style.display = resetB.style.display = saveB.style.display = d ? '' : 'none'; delS.style.display = !d && openId() && editor() ? '' : 'none'; }); }
   else dirtyHooks.push(d => { resetB.disabled = !d; saveB.classList.toggle('dirty', d); saveB.textContent = d ? 'Save changes' : 'Save'; });
   const chip = el('div', { id: 'aptselchip' }); document.body.appendChild(chip);
   window.__selChip = () => {
-    const p = selected; if (!p || p.removed) { chip.style.display = 'none'; return; }
-    if (CLEAN && (!movable(p) || isWallMount(p))) { chip.style.display = 'none'; return; }
+    const p = selected; if (!p || p.removed || CLEAN && !movable(p)) { chip.style.display = 'none'; return; }
     chip.style.display = 'flex'; chip.innerHTML = CLEAN ? '' : `<span>${esc(label(p))}</span>`;
-    if (movable(p) && !isWallMount(p)) { btn(CLEAN ? '⟲' : '⟲ Turn', () => rotate(90), chip, '', 'Turn 90° (Q / E: 15°)'); btn(CLEAN ? '⟳' : '⟳ Turn', () => rotate(-90), chip, '', 'Turn 90° the other way'); }
-    btn('✕', () => select(null), chip, '', 'Deselect (Esc)');
+    if (movable(p) && !isWallMount(p)) { cbtn('left', '⟲ Turn', () => rotate(90), chip, 'Turn 90° (Q / E: 15°)'); cbtn('right', '⟳ Turn', () => rotate(-90), chip, 'Turn 90° the other way'); }
+    if (movable(p)) cbtn('trash', 'Take out', () => removePiece(p), chip, 'Take this piece out (Del)');
+    cbtn('close', '✕', () => select(null), chip, 'Deselect (Esc)');
   };
   if (!CLEAN) {
   const hint = el('div', { id: 'apthint' }, 'Drag a piece to move it · Q / E turn it · W A S D move the view · right mouse button turns it · wheel to zoom · Ctrl+Z undo · Save keeps your version');
@@ -1133,8 +1180,17 @@ if (hash.get('eye') && hash.get('at')) {   /* free camera for checks: eye=x,y,z&
   if (e.length === 3 && t.length === 3 && [...e, ...t].every(Number.isFinite)) { camTo(e, t); controls.update(); invalidate(); }
 }
 if (hash.get('menu') === '1') openMenu(true);
-if (!hash.toString()) { try { const a = JSON.parse(lastTime || 'null'); if (a && a.layout && ((a.key || '') !== (startKey || '') || JSON.stringify(a.layout) !== JSON.stringify(exportLayout())) && (Object.keys(a.layout.items || {}).length || (a.layout.add || []).length || Object.keys(a.layout.remove || {}).length)) { const back = () => { loadLayout(a.key || ''); applyLayout(a.layout, { key: a.key || '' }); commit(); laySel.value = current.key || ''; }; if (CLEAN) back(); else { const n = el('div', { style: 'position:fixed;left:50%;transform:translateX(-50%);top:58px;z-index:40;background:#22324a;color:#eee;padding:8px 12px;border-radius:8px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px #0008' }, '<span>Continue where you stopped last time?</span>'); btn('Yes', () => { loadLayout(a.key || ''); applyLayout(a.layout, { key: a.key || '' }); commit(); laySel.value = current.key || ''; n.remove(); }, n, 'pri');   /* the draft first (Reset draft goes back to it), then the unsaved moves on top */ btn('No', () => n.remove(), n); document.body.appendChild(n); setTimeout(() => n.remove(), 15000); } } } catch (e) { } }
+let restoring = Promise.resolve();
+// chairs and stools that stood wrong in the drafts until 28 Dec 2026: [piece, x, y, yaw as they were, x, y, yaw as they are now]; put right in what this browser kept from before
+const FIXED = [['chair1', 4.25, 2.98, 180, 4.25, 2.98, 0], ['chair1', 2.35, 3.05, 0, 2.413, 3.075, 0], ['chair2', 2.85, 3.1, 0, 2.913, 3.075, 0], ['chair3', 3.3, 2.6, 270, 3.3, 2.65, 270], ['piano_stool', 5.15, 2.9, 90, 5.15, 2.693, 90], ['pstool', 4.15, 2.47, 0, 4.265, 2.47, 0], ['chair1', 2.25, 2.6, 0, 2.11, 2.47, 0], ['chair2', 2.935, 2.6, 0, 2.81, 2.47, 0]];
+function straighten(L) { for (const [id, x, y, w, x1, y1, w1] of FIXED) for (const p of [(L.items || {})[id], ...(L.add || []).filter(a => a.id === id)]) if (p && p.x === x && p.y === y && p.yaw === w) { p.x = x1; p.y = y1; p.yaw = w1; } return L; }
+if (!hash.toString()) { try { const a = JSON.parse(lastTime || 'null'); if (a && a.layout) straighten(a.layout); if (a && a.layout && ((a.key || '') !== (startKey || '') || JSON.stringify(a.layout) !== JSON.stringify(exportLayout())) && (Object.keys(a.layout.items || {}).length || (a.layout.add || []).length || Object.keys(a.layout.remove || {}).length)) { const back = async () => { if ((a.key || '').startsWith('shared:')) { try { await openShared(a.key.slice(7)); } catch (e) { a.key = startKey; } } loadLayout(a.key || ''); if (a.dirty !== false) { applyLayout(a.layout, { key: a.key || '' }); commit(); } laySel.value = current.key || ''; }; if (CLEAN) restoring = back(); else { const n = el('div', { style: 'position:fixed;left:50%;transform:translateX(-50%);top:58px;z-index:40;background:#22324a;color:#eee;padding:8px 12px;border-radius:8px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 10px #0008' }, '<span>Continue where you stopped last time?</span>'); btn('Yes', () => { loadLayout(a.key || ''); applyLayout(a.layout, { key: a.key || '' }); commit(); laySel.value = current.key || ''; n.remove(); }, n, 'pri');   /* the draft first (Reset draft goes back to it), then the unsaved moves on top */ btn('No', () => n.remove(), n); document.body.appendChild(n); setTimeout(() => n.remove(), 15000); } } } catch (e) { } }
 if (!MOBILE && !SIMPLE && !hash.toString() && !store.get('hint')) { setTimeout(() => note('Drag furniture to move it. W A S D move the view, the right mouse button turns it. Press ? for all shortcuts.'), 1200); store.set('hint', '1'); }
+if (CLEAN) (async () => {
+  try { await listShared(); } catch (e) { console.warn('shared drafts', e.message); }
+  await restoring; let then = null; try { then = JSON.parse(store.get('afterlogin') || 'null'); } catch (e) { } if (!then) return; store.set('afterlogin', null);      // back from the login page
+  if (then.open && shared[then.open]) await pickLayout('shared:' + then.open); if (then.save) saveForAll(then.save, true);
+})();
 if (missing.size) console.warn('missing builders', [...missing]);
 if ((window.__BROKEN__ || []).length) note('Some furniture files did not load: ' + window.__BROKEN__.join('; '), true);
 
@@ -1159,10 +1215,10 @@ if (hash.get('test') === '1') {   // headless self test of the real pointer hand
       removePiece(pieces['armchair']); out.removed = Object.keys(exportLayout().remove); out.issues = issues.filter(i => i.level !== 'note').map(i => i.text); out.catalog = Object.keys(CATALOG).length; out.builders = Object.keys(BUILDERS).length; out.missing = [...missing]; out.broken = window.__BROKEN__;
       // Reset draft and Save: the removed armchair makes the view dirty; Reset puts it back, Ctrl+Z removes it again; Save lists the version and makes the view clean
       out.dirty_before_reset = isDirty(); resetDraft(); out.reset_back = !pieces['armchair'].removed && !isDirty(); undo(-1); out.undo_after_reset = pieces['armchair'].removed && isDirty();
-      out.mini_when_dirty = SIMPLE ? [...document.querySelectorAll('#aptmini button')].map(b => b.textContent + (b.disabled ? ' (off)' : '')) : 'n/a';
+      out.mini_when_dirty = SIMPLE ? [...document.querySelectorAll('#aptmini button')].map(b => (b.dataset.icon || b.textContent) + (b.disabled ? ' (off)' : '')) : 'n/a';
       saveAs(); const sv = $('sv_name'); sv.value = 'selftest save'; sv.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
       out.saved_listed = !!userLayouts()['selftest save'] && [...laySel.options].some(o => o.value === 'user:selftest save'); out.clean_after_save = !isDirty();
-      out.mini_when_clean = SIMPLE ? [...document.querySelectorAll('#aptmini button')].map(b => b.textContent + (b.disabled ? ' (off)' : '')) : 'n/a';
+      out.mini_when_clean = SIMPLE ? [...document.querySelectorAll('#aptmini button')].map(b => (b.dataset.icon || b.textContent) + (b.disabled ? ' (off)' : '')) : 'n/a';
       const u = userLayouts(); delete u['selftest save']; store.set('layouts', JSON.stringify(u)); loadLayout(''); fillLayouts();
     } catch (e) { out.error = String(e && e.stack || e); }
     document.body.appendChild(Object.assign(el('pre', { id: 'test_result' }), { textContent: JSON.stringify(out) }));
